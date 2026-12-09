@@ -11,8 +11,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done · ⏸ blocked. Update t
 | M3 | Baseline run, label errors | 23 Nov–6 Dec | One baseline transcript read in full; every mistake labelled with a sub-gap code | ✅ 26 Nov |
 | M4 | Build checker v0 | 30 Nov–15 Dec | C1–C5 pass unit tests; the gate blocks a bad ledger in a real test run | ✅ 26 Nov: gate sent a real agent back (R1 ok 6) and ran in a real harness run (R2). R2 also showed the checker passing a fabricated ledger → decision 0017 |
 | M5 | Study A: error injection | 9–22 Dec | Catch rate per sub-gap and false-alarm rate, for 3 tasks | ✅ 27 Nov: 28/28 caught, 0/10 false alarms ([results](../experiments/02-study-a/results/study-a.md)), tag `study-a-v2` |
-| M6 | Study B: 18 agent runs | 16 Dec–5 Jan | 36 scored runs (Sonnet 4.6 + Haiku 4.5 arm), with and without the checker, each labelled | 🟨 prep: decisions 0005, 0007, 0018, 0019 done; fork done |
-| M7 | Note + public repo | 4–15 Jan | 2–4 page note, public repo, one results table quotable in the motivation letter | ⬜ |
+| M6 | Study B: 18 agent runs | 16 Dec–5 Jan | 36 scored runs (Sonnet 4.6 + Haiku 4.5 arm), with and without the checker, each labelled | ✅ 28 Nov: 36 scored, labelled runs; H1 not supported ([results](../experiments/03-study-b/results/study-b.md), [summary](../experiments/03-study-b/runs/STUDY-B-DONE.md)) |
+| M7 | Note + public repo | 4–15 Jan | 2–4 page note, public repo, one results table quotable in the motivation letter | 🟨 outline ([preprint-outline.md](note/preprint-outline.md)); framing waits on 0024 |
 | — | CERN openlab deadline | **21 Jan 2027** | Application submitted | ⬜ |
 | — | Send results to Collider-Bench authors | 25 Jan 2027 | Email sent; includes every entry in [collider-bench-findings.md](outreach/collider-bench-findings.md) | ⬜ |
 
@@ -71,10 +71,17 @@ Status: ⬜ not started · 🟨 in progress · ✅ done · ⏸ blocked. Update t
 - [x] Public fork, submodule pinned to `d8ac871`
 - [x] Token login instead of a second user (0020); fork `8c81028`; `scripts/study_b.py` runs and files every run; schedule fixed (`experiments/03-study-b/schedule.yaml`)
 - [x] Study B handed to the runner (27 Nov): everything from here runs on Israr's laptop ([start guide](study-b-start.md), runner tasks R5–R8 with go/no-go rules)
-- [ ] R5: `claude setup-token` once (person, Israr's account), smoke run, tag `study-b-v1`
-- [ ] R6: the 3-run pilot (go if all scored and under 8 h)
-- [ ] R7: the remaining 33 runs
-- [ ] R8: label every run, `python -m trustlayer.report study-b`, `STUDY-B-DONE.md`
+- [x] R5: `claude setup-token` once (person, Israr's account), smoke run, tag `study-b-v1`
+- [x] R6: the 3-run pilot (go if all scored and under 8 h)
+- [x] R7: the remaining 33 runs
+- [x] R8: label every run, `python -m trustlayer.report study-b`, `STUDY-B-DONE.md`
+
+## Next: M7 note + openlab (from 9 Dec)
+
+- [ ] Ammad: decide 0024 (paper framing) and 0025 (early email to the Collider-Bench authors)
+- [ ] Ammad: confirm openlab eligibility (must stay enrolled as a full-time Bachelor's or Master's student through the summer) and line up 1–2 referees
+- [ ] Windows: table fixes listed in `docs/note/preprint-outline.md`, then draft the note
+- [ ] Draft the motivation letter around the note's results table
 
 ## Parking lot (not Phase 1)
 
