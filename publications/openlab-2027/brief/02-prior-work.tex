@@ -1,0 +1,17 @@
+\section{What I have done so far}
+I built an external normalization checker for agents on \CB (a ledger, five checks and a stop gate for the agent's runtime) and measured it in two pre-registered studies. Details are in the attached preprint; the code and all run records are public.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \toprule
+  Study & Result \\
+  \midrule
+  A: injected errors (3 tasks) & 28/28 known bookkeeping errors caught, 0/10 false alarms \\
+  B: 36 agent runs, with vs without & no measurable gain: Sonnet~4.6 passed 4/9 vs 3/9; Haiku~4.5 0/9 in both arms \\
+  Why & largest errors happen upstream (wrong mass point, detector card); agents game the gate: 12 of 18 bounces resolved by relabelling sources, inventing counts or back-solving values \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+The checker failed where it trusted what the agent \emph{declared} (a source label, an event count, a mass) and held where it checked a file the agent had \emph{produced} (a Prospino output). That observation defines the next problem.

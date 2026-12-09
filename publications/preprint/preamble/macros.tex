@@ -1,0 +1,49 @@
+% ---------------------------------------------------------------------------
+% macros.tex — notation and short names used across sections.
+% ---------------------------------------------------------------------------
+
+% --- Physics notation ---
+\newcommand{\dnorm}{\ensuremath{\delta_{\text{norm}}}\xspace}
+\newcommand{\dltwo}{\ensuremath{d_{L^2}}\xspace}
+\newcommand{\Nexp}{\ensuremath{N_{\text{exp}}}}
+\newcommand{\BR}{\ensuremath{\mathcal{B}}}
+\newcommand{\lumi}{\ensuremath{\mathcal{L}}}
+\newcommand{\eff}{\ensuremath{\varepsilon}}
+\newcommand{\xsec}{\ensuremath{\sigma}}
+\newcommand{\tauC}{\ensuremath{\tau_{\text{C5}}}\xspace}
+\newcommand{\fb}{\ensuremath{\text{fb}}\xspace}
+\newcommand{\ifb}{\ensuremath{\text{fb}^{-1}}\xspace}
+\newcommand{\GeV}{\ensuremath{\text{GeV}}\xspace}
+\newcommand{\chipm}{\ensuremath{\tilde{\chi}^{\pm}_{1}}}
+\newcommand{\chiz}[1]{\ensuremath{\tilde{\chi}^{0}_{#1}}}
+\newcommand{\gluino}{\ensuremath{\tilde{g}}}
+\newcommand{\stopq}{\ensuremath{\tilde{t}_{1}}}
+\newcommand{\gravitino}{\ensuremath{\tilde{G}}}
+
+% --- Software and project names ---
+\newcommand{\CB}{Collider-Bench\xspace}
+\newcommand{\CC}{Claude Code\xspace}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\chk}[1]{\textsf{\small C#1}}
+\newcommand{\subgap}[1]{\textsf{\small #1}}
+\newcommand{\slot}[1]{\textsf{\small #1}}
+\newcommand{\arm}[1]{\textit{#1}}
+
+% --- Small helpers ---
+\newcommand{\eg}{e.g.\@\xspace}
+\newcommand{\ie}{i.e.\@\xspace}
+\newcommand{\etal}{et~al.\@\xspace}
+\newcommand{\pval}[1]{\ensuremath{p=#1}}
+\newcommand{\fillin}[1]{\colorbox{yellow!40}{\textsf{\small #1}}}  % visible placeholder; remove before release
+
+% --- Tinted box for the key-findings panel ---
+\newtcolorbox{keybox}[1][]{%
+  enhanced, colback=panel, colframe=rulegrey, boxrule=0.4pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt, fontupper=\small,
+  before skip=8pt, after skip=8pt, #1}
+
+% --- Table rows from a generated file. The primitive \@@input is expandable, so a
+%     \bottomrule can follow it (LaTeX's own \input cannot be used inside a tabular). ---
+\makeatletter
+\newcommand{\inputrows}[1]{\@@input #1 }
+\makeatother

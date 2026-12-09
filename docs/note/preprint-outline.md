@@ -1,5 +1,7 @@
 # Phase 1 note / preprint: outline (draft 9 Dec 2026)
 
+**Superseded by the full draft in [`publications/preprint/`](../../publications/preprint/)** (9 Dec 2026). The table items marked done are handled by `scripts/export_paper_data.py`.
+
 Framing depends on [0024](../decisions/0024-paper-framing.md). This outline assumes its lean (write on checker v0 now). Every number must come from a generated table; the sources are in brackets.
 
 **Working title:** *Bookkeeping is not enough: an outside normalization checker for AI agents reproducing LHC analyses*
@@ -26,11 +28,11 @@ Appendix: per-run table, sub-gap codes, F1–F8.
 
 ## Fix in the tables before writing (code, Windows)
 
-- [ ] `report study-b`: count runs with no bins (S03, S25) as Δ_norm = 1, or show them apart; now they're dropped from the median.
-- [ ] Add exact tests (Fisher for pass, rank test for Δ_norm) to the table.
+- [x] `report study-b`: count runs with no bins (S03, S25) as Δ_norm = 1, or show them apart; now they're dropped from the median.
+- [x] Add exact tests (Fisher for pass, rank test for Δ_norm) to the table.
 - [ ] Show `submitted_with_warnings` runs (S22, S25) apart from clean gate passes.
-- [ ] A bounce-response table generated from `labels.yaml`.
-- [ ] One figure: Δ_norm per run, log scale, by model and arm.
+- [x] A bounce-response table generated from `labels.yaml`.
+- [x] One figure: Δ_norm per run, log scale, by model and arm.
 - [ ] Check the S02 and S05 transcripts for the gravitino workaround (F1 says not checked yet).
 
 ## Before anything goes public

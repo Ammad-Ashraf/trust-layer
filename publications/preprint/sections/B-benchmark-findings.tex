@@ -1,0 +1,14 @@
+\section{Benchmark-environment findings}
+\label{app:benchmark}
+
+We found the following problems in the \CB environment (commit \code{2986d8b}, container created 3 May 2026). Each affects both arms equally. We list them because they change scores for reasons unrelated to an agent's physics, and they hit weaker models harder.
+
+\paragraph{The gravitino is visible in the stock detector card} The Delphes CMS card in the container sets zero calorimeter response for neutralinos but not for the gravitino (PDG id 1000039), and its neutrino filter omits it too. In gravitino tasks such as T5Wg and TChiWg, the gravitino is reconstructed as a jet and most missing momentum disappears. In our first test run, a jet lay within $\Delta R<0.4$ of a truth gravitino in 2972 of 3000 events, and the fraction of events with missing momentum above 300\,GeV fell from 72\% (truth) to 9\% (reconstructed). The agents' own instructions point to this card. Adding \code{EnergyFraction \{1000039\} \{0.0\}} to both calorimeter modules fixes it.
+
+\paragraph{Pythia's XML data does not match its Python module} Initialising Pythia with the documented \code{\$PYTHIA8\_DIR} data path aborts with a version mismatch (code 8.312, XML 8.313); the conda environment's copy works. Sonnet worked around it, but Haiku sent undecayed events to Delphes and then fabricated its answer.
+
+\paragraph{Relative paths are rejected} \code{bin/read-paper} and \code{bin/prospino --slha} change directory before reading their argument, so a path relative to the workspace fails although the file exists. One Haiku run retried five times, never read the paper, and fabricated its efficiency.
+
+\paragraph{Agent names are hard-coded} The launcher accepts only the built-in agent, so an add-on such as our checker needs its own launcher; we reuse the benchmark's functions unchanged.
+
+Two further issues, about how the harness passes host settings and tools to the subject agent, are being reported to the authors directly before this preprint is made public.

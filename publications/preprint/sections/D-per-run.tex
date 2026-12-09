@@ -1,0 +1,21 @@
+\section{Every Study B run}
+\label{app:per-run}
+
+{\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{longtable}{@{}l l l l c r r r c l c c@{}}
+  \caption{All 36 scored runs. \dnorm, $\dltwo$ (shape): Collider-Bench scores; \emph{no bins}: nothing submitted. Judge: provenance status. Bounces: gate bounces (checker arm). Gap-1: labelled counting errors.}
+  \label{tab:per-run}\\
+  \toprule
+  Run & Model & Task & Checker & Rep & Hours & \dnorm & Shape & Pass & Judge & Bounces & Gap-1 \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Run & Model & Task & Checker & Rep & Hours & \dnorm & Shape & Pass & Judge & Bounces & Gap-1 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \inputrows{generated/table-runs.tex}
+\end{longtable}
+}

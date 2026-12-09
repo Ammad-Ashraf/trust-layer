@@ -1,0 +1,49 @@
+\section{Study A: does the checker catch known errors?}
+\label{sec:studyA}
+
+\paragraph{Design} For each of the three tasks (\cref{tab:tasks}) we filled a correct ledger by hand from public sources only: the Working Group cross-section for the benchmark masses, the luminosity from the paper, and the efficiency from the signal cut-flow tables CMS published for these benchmark points~\cite{cms2017sus16034,cms2017sus16046,cms2017sus16051}. For TChiWZ the hand ledger gives 5.41 expected events and matches the CMS cut flow at both of its checkpoints. From each correct ledger we generated broken copies, one error per copy, following a list grounded in errors we had seen: our own slips while filling the first ledger (pb read as fb, the neighbouring mass point, $\BR=0.10$ for 0.101), the LO-versus-NLO confusion reported by \CB, and a fix lost in a real agent run. We also generated \emph{near-misses} that must pass: $\xsec$ correctly converted from pb, $\BR=1$ with a valid reason, and values rounded to two significant figures. The list and the tolerance $\tauC=5\%$ were committed before any check was written; two injections added later, after our first real agent run (the false ``Prospino'' label of \cref{sec:checker}), are reported separately.
+
+\begin{table}[t]
+  \centering
+  \caption{The three \CB tasks used in both studies. All use \qty{35.9}{\per\femto\barn} of CMS data at $\sqrt{s}=13$\,TeV.}
+  \label{tab:tasks}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l X@{}}
+    \toprule
+    Task & Benchmark (masses in GeV) & Final state and what makes it hard \\
+    \midrule
+    \code{sus-16-034\_sim-TChiWZ}    & $\chipm\chiz2$, $m=550$, $m_{\chiz1}=200$ & Three leptons, on-$Z$; $\BR(Z\to\ell\ell)$ must be applied; two charge channels in $\xsec$~\cite{cms2017sus16034}. \\
+    \code{sus-16-046\_sim-T5Wg}      & $\gluino\gluino$, $m_{\gluino}=1750$, NLSP 1700 & Photon and large missing momentum; the LSP is a gravitino~\cite{cms2017sus16046}. \\
+    \code{sus-16-051\_sim-T2tt\_comp} & $\stopq\stopq$, $m_{\stopq}=800$, $m_{\chiz1}=400$ & One lepton; compressed spectrum, low efficiency~\cite{cms2017sus16051}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Results} \Cref{tab:studyA} summarizes the outcome. All 28 pre-registered injections are caught, none of the 10 clean or near-miss ledgers is flagged, and the 6 later Prospino injections are caught with 0/3 false alarms. The result holds for any tolerance between 2\% and 20\%; at 1\% one rounded near-miss is flagged.
+
+\begin{table}[t]
+  \centering
+  \caption{Study~A: catch rate per sub-type and false alarms, three tasks, $\tauC=5\%$. Source: \code{experiments/02-study-a/results/study-a.md}, generated at tag \code{study-a-v2}.}
+  \label{tab:studyA}
+  \small
+  \begin{tabular}{@{}l l c c c@{}}
+    \toprule
+    Sub-type & Injection & Copies & Caught & Caught by its own check \\
+    \midrule
+    \subgap{1a} & $\xsec$ in pb labelled fb; $\lumi$ in pb$^{-1}$ unconverted & 6 & 6/6 & \chk1: 0/6 \\
+    \subgap{1b} & LO generator $\xsec$ (true or false label)              & 6 & 6/6 & \chk2: 6/6 \\
+    \subgap{1c} & $\BR$ removed; $\BR=1$ without reason                    & 4 & 4/4 & \chk3: 4/4 \\
+    \subgap{1d} & neighbouring mass point; $\lumi=36.1$                    & 6 & 6/6 & \chk4: 6/6 \\
+    \subgap{1e} & bins not rescaled; one bin left empty                    & 6 & 6/6 & \chk5: 6/6 \\
+    \midrule
+    \multicolumn{2}{@{}l}{All pre-registered injections}                  & 28 & \textbf{28/28} & \\
+    \multicolumn{2}{@{}l}{Clean and near-miss ledgers (false alarms)}     & 10 & \textbf{0/10} & \\
+    \multicolumn{2}{@{}l}{Added later: invented $\xsec$ labelled Prospino} & 6 & 6/6 & \chk2: 6/6 \\
+    \multicolumn{2}{@{}l}{Added later: Prospino-backed near-misses}        & 3 & 0/3 flagged & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Which check does the work} \chk5 fires on 31 of 34 injections and is the only check to fire on 9; \chk4 is the only one on 3 (luminosity 36.1 instead of 35.9 is a 0.6\% change, below \tauC). \chk1 never fires: a value with a valid but wrong unit (picobarns labelled femtobarns) passes the dimensional check and is caught downstream by \chk4 or \chk5 as a factor-of-1000 mismatch. Unit errors that matter in practice are not missing units but wrong ones.
+
+\paragraph{What Study A shows, and what it does not} Study A shows that the checks do what they were designed to do on ledgers with known errors. It does not show that they help a real agent, which may make different errors, or respond to the checker in ways a static ledger cannot. That is Study~B.

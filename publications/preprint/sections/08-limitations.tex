@@ -1,0 +1,12 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Sample size.} Nine runs per model and arm is a pilot. It can show a large effect, or the absence of one, but not a small effect; the confidence intervals on the pass rates are wide.
+  \item \textbf{Labels are not blind.} Errors and bounce responses were labelled by a Claude model that knew each run's arm, and the subject agents are Claude models too. The judge is a Claude model as well. Every label carries a transcript line, so it can be audited, and all labels are released; a blind, human-checked relabelling is future work.
+  \item \textbf{Three tasks.} They were chosen because \CB reports frequent normalization failures on them. Two contain environment traps (\cref{app:benchmark}) that affect both arms equally but add noise.
+  \item \textbf{Deviations from the benchmark protocol.} 32 threads and a 10\,h limit instead of 128 cores and 2.5\,h; access through a subscription with a usage pause between runs. No run approached the limit.
+  \item \textbf{Two runs submitted no bins} (S03 baseline, S25 checker); we count them as $\dnorm=1$. Excluding them moves the Sonnet medians to 0.34 in both arms and changes no conclusion.
+  \item \textbf{Checker defects during the study.} The gate failed when the agent's shell was in a subfolder (one void, rerun), and \chk2 rejected a correct two-channel sum (one false bounce). Both are reported, neither changes the outcome.
+  \item \textbf{Early stopping} is unbalanced between the Haiku arms (7 vs 0) and confounds that comparison.
+\end{itemize}

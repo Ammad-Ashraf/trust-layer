@@ -1,0 +1,56 @@
+% ---------------------------------------------------------------------------
+% packages.tex — every package the preprint loads, grouped by job.
+% Compiles with pdfLaTeX on Overleaf (TeX Live 2023 or newer) and arXiv.
+% ---------------------------------------------------------------------------
+
+% --- Encoding and language ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+
+% --- Maths (amsmath before the maths font) ---
+\usepackage{amsmath,amssymb}
+
+% --- Fonts: Libertinus Serif (text), Libertinus Sans (headings), Libertinus maths,
+%     Inconsolata (code). One family keeps x-heights and stroke weights matched. ---
+\usepackage{libertinus}
+\usepackage[varqu,varl,scaled=0.95]{zi4}
+
+% --- Microtypography: protrusion and font expansion give an even text colour ---
+\usepackage[final,protrusion=true,expansion=true,tracking=true,kerning=true,spacing=true]{microtype}
+
+% --- Page geometry and line spacing ---
+\usepackage[a4paper,top=26mm,bottom=28mm,left=28mm,right=28mm,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{setspace}
+
+% --- Colour, graphics, plots ---
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- Tables ---
+\usepackage{booktabs,tabularx,multirow,array,longtable}
+\usepackage{siunitx}
+
+% --- Layout helpers ---
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont={bf,sf},labelsep=period,skip=6pt,justification=justified,singlelinecheck=true]{caption}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{xspace}
+\usepackage[section]{placeins}   % floats stay inside their own section
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+% --- Bibliography ---
+\usepackage[numbers,sort&compress]{natbib}
+
+% --- Links and PDF metadata (load last; cleveref after hyperref) ---
+\usepackage{xurl}
+\usepackage[pdfusetitle,bookmarksnumbered,bookmarksopen,unicode]{hyperref}
+\usepackage{hyperxmp}
+\usepackage[capitalise,noabbrev]{cleveref}

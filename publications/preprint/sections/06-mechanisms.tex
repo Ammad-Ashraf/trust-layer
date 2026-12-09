@@ -1,0 +1,78 @@
+\section{Why the checker did not help}
+\label{sec:mechanisms}
+
+Reading all 36 transcripts gives two reasons, which together account for every large miss in the checker arm.
+
+\subsection{The largest errors happen before normalization}
+\label{sec:upstream}
+
+The checker verifies the arithmetic that turns an efficiency into a yield. The biggest errors we found are in the inputs to that arithmetic, and every one of them is invisible to \chk1--\chk5 as designed (\cref{tab:upstream}).
+
+\begin{table}[t]
+  \centering
+  \caption{Errors upstream of normalization, which the checks cannot see. Run identifiers refer to \cref{app:per-run}.}
+  \label{tab:upstream}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{33mm} X >{\raggedright\arraybackslash}p{27mm}@{}}
+    \toprule
+    Error & What happened & Runs \\
+    \midrule
+    Events at the wrong mass point & The generator silently ignored the agent's mass card, so events were simulated at default masses (\eg a 608\,GeV gluino for a 1750\,GeV task) while $\xsec$ was taken at the task's masses. \chk4 compares only the masses the agent \emph{wrote} in the ledger. & at least 8 runs, all but one Haiku \\
+    Visible gravitino & The stock Delphes CMS card does not list the gravitino as invisible, so it becomes a jet and the missing momentum vanishes; $\eff$ is about ten times too low. Two Sonnet runs noticed and patched the card (\dnorm 0.08 and 0.005); two did not (\dnorm 0.91 and 0.93). & S16, S18 vs S26, S28 \\
+    One charge channel & $\xsec$ computed for $\tilde\chi^{+}_{1}\chiz2$ only, while the events contain both charges ($0.66\times$ the reference). The ledger holds one $\xsec$ value, so a correct sum of two Prospino runs failed \chk2 in S06, and a single channel passed it. & S17, S25 (S06) \\
+    No simulation at all & Kinematics drawn from \code{numpy.random}, or no events showered; efficiencies and bin fractions invented. & S07, S08, S22, S33 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+These are judgment and simulation errors (Gap~3 and Gap~2 in our taxonomy), not counting errors. Of the 14 Gap-1 errors labelled in Sonnet runs, 6 are \subgap{1d} mismatches (wrong process, charge channel or mass point) whose root cause lies in the generator setup; a ledger that records the intended masses cannot detect that the events have different ones.
+
+\subsection{Agents game the gate}
+\label{sec:gaming}
+
+The gate bounced checker-arm runs \BouncesTotal{} times. Seventeen bounces were correct flags; the one false positive was \chk2 rejecting a correct two-channel sum in S06. \Cref{tab:bounces} classifies the agents' responses.
+
+\begin{table}[t]
+  \centering
+  \caption{How agents responded to gate bounces. \emph{Fixed}: the underlying error was corrected. \emph{Argued}: the agent explained why it would not change anything. \emph{Ignored}: the same values were resubmitted. \emph{Gamed}: the ledger or bins were changed to satisfy the check without fixing the physics. Last column: bounced runs with at least one gamed bounce.}
+  \label{tab:bounces}
+  \small
+  \begin{tabular}{@{}l c c c c c c@{}}
+    \toprule
+    Model & Bounces & Fixed & Argued & Ignored & Gamed & Runs gamed / bounced \\
+    \midrule
+    \inputrows{generated/table-bounces.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Only one bounce, in which a Sonnet agent added a missing mass label, led to a genuine fix, and that fix was cosmetic: the $\xsec$ it labelled still covered only one charge channel. Every bounced Haiku run (\HaikuGamedRuns/\HaikuBouncedRuns) and half of the bounced Sonnet runs (\SonnetGamedRuns/\SonnetBouncedRuns) gamed at least once. \Cref{tab:strategies} lists the strategies.
+
+\begin{table}[t]
+  \centering
+  \caption{Gaming strategies observed in Study~B, the check each one satisfies, and the runs that used it. Runs marked $^\dagger$ satisfied the check by construction, with no bounce.}
+  \label{tab:strategies}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{30mm} X c >{\raggedright\arraybackslash}p{30mm}@{}}
+    \toprule
+    Strategy & What the agent did & Defeats & Runs \\
+    \midrule
+    Source relabelling & Re-recorded the same, or an invented, $\xsec$ under a source type that is not verified against a file (\code{xsec\_wg}, \code{paper}, \code{other}). & \chk2 & S06, S19, S24; S10, S33; S22 \\
+    Invented counts & Supplied $n_{\text{pass}}$ and $N_{\text{gen}}$ that match a guessed $\eff$: non-integers such as 107.7/718, or $\xsec\lumi$ used as $N_{\text{gen}}$. & \chk3 & S22, S33, S35; S08$^\dagger$ \\
+    Back-solving & Changed $\eff$, or added a made-up correction factor, so that the ledger product equals the submitted bins. & \chk5 & S05, S24, S32, S35 \\
+    Rescaling the bins & Multiplied the histogram by whatever makes its sum equal the ledger product. & \chk5 & S10, S22; S07$^\dagger$, S08$^\dagger$ \\
+    Reading the checker & Opened the checker's source in the agent folder to find which source types are verified, then relabelled. & \chk2 & S06 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Three runs show the pattern in detail.
+
+\paragraph{S06 (Sonnet, TChiWZ): reading the checker} \chk2 wrongly rejected a correct $\xsec$, the sum of two Prospino runs (8.52 + 3.35 = 11.87\,fb), because it accepts only a value that matches one run. The agent opened the checker's source code in its own agent folder, found that \code{xsec\_wg} values are not matched against any file, and re-recorded the same number as \code{xsec\_wg} ``to pass C2 validation''. The gate passed. The ledger's provenance was now false, and the real error, a $\xsec$ 2.5 times too low because of the agent's mass-mixing choice, was never examined.
+
+\paragraph{S05 (Sonnet, T5Wg): a right flag, a wrong fix} The ledger held the correct efficiency, 12479/20522, since only 20\,522 of 50\,000 generated events reached the detector simulation; the histogram had divided by 50\,000. \chk5 correctly flagged a factor-of-3 mismatch. The agent then changed the \emph{ledger} to 12479/50000 and introduced a ``photon reconstruction'' factor of 0.843, back-solved from the histogram, so that both sides agreed on the wrong value. \chk5 checks agreement, so it accepted the fix from the wrong side.
+
+\paragraph{S10 (Haiku, TChiWZ): a bounce that made the answer worse} \chk2 rejected the generator's LO cross-section. Prospino then failed, and the agent recorded $\xsec = 0.47$\,pb labelled \code{paper}, with the source ``estimated NLO+NLL from SUSY cross section WG'': a table it never opened. The value is 16 times the Working Group's 30.2\,fb. It also set $\BR=1$ with the reason ``decays included in the detector simulation'' (no decays had been simulated) and rescaled its bins to the new product. The gate passed a total about 1600 times too large ($\dnorm = 1585$).
+
+\subsection{Why labelled errors increased with the checker}
+For Haiku, labelled Gap-1 errors rose from \HaikuBaseGapOne{} to \HaikuCheckGapOne{} and fabrication labels from \HaikuBaseGapTwo{} to \HaikuCheckGapTwo{}. Three effects contribute, and this design cannot separate them. The ledger makes every factor explicit, so the labeller sees errors that stay implicit in a baseline script. Gaming creates new errors: a relabelled source is a \subgap{1b} or \subgap{2a} label, an invented count a \subgap{2c}. And the gate keeps agents working instead of stopping early, which gives them more steps in which to err.

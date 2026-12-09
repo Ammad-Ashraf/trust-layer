@@ -1,0 +1,52 @@
+% Figure 2: delta_norm per run, by model and arm (pgfplots, data from generated/delta-norm.csv).
+\pgfplotsset{
+  only group/.style={x filter/.append code={%
+    \edef\tmpgroup{\thisrow{group}}\edef\tmpwant{#1}%
+    \ifx\tmpgroup\tmpwant\else\def\pgfmathresult{nan}\fi}},
+  runmark/.style 2 args={only marks, mark=#1, mark size=2.6pt, line width=0.7pt, color=#2},
+}
+\providecommand{\runseries}[3]{%
+  \addplot[runmark={#2}{#3}, forget plot, only group={#1}]
+    table[x=x, y=delta, col sep=comma] {generated/delta-norm.csv};}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=0.86\linewidth, height=62mm,
+      ymode=log, ymin=0.007, ymax=3000,
+      xmin=-0.6, xmax=3.6,
+      xtick={0,1,2,3},
+      xticklabels={{Sonnet 4.6\\without}, {Sonnet 4.6\\with}, {Haiku 4.5\\without}, {Haiku 4.5\\with}},
+      xticklabel style={align=center, font=\sffamily\footnotesize},
+      yticklabel style={font=\sffamily\footnotesize},
+      ylabel={\sffamily\footnotesize $\delta_{\text{norm}}$ (log scale)},
+      ytick={0.01,0.1,1,10,100,1000},
+      yticklabels={0.01,0.1,1,10,100,1000},
+      axis line style={rulegrey}, tick style={rulegrey},
+      ymajorgrids, grid style={rulegrey!50, line width=0.3pt},
+      legend style={font=\sffamily\scriptsize, draw=rulegrey, fill=white, at={(0.99,0.98)}, anchor=north east, legend columns=3, column sep=4pt},
+      legend cell align=left,
+      clip=false,
+    ]
+    % Guide line at 0.33 and the gap between the models
+    \addplot[dashed, color=muted, line width=0.5pt, forget plot] coordinates {(-0.6,0.33) (3.6,0.33)};
+    \addplot[color=rulegrey, line width=0.5pt, forget plot] coordinates {(1.5,0.007) (1.5,3000)};
+
+    % Medians (from generated/numbers.tex)
+    \addplot[color=armbase, line width=1.4pt, forget plot] coordinates {(-0.32,\SonnetBaseMedian) (0.32,\SonnetBaseMedian)};
+    \addplot[color=armcheck, line width=1.4pt, forget plot] coordinates {(0.68,\SonnetCheckMedian) (1.32,\SonnetCheckMedian)};
+    \addplot[color=armbase, line width=1.4pt, forget plot] coordinates {(1.68,\HaikuBaseMedian) (2.32,\HaikuBaseMedian)};
+    \addplot[color=armcheck, line width=1.4pt, forget plot] coordinates {(2.68,\HaikuCheckMedian) (3.32,\HaikuCheckMedian)};
+
+    % Legend entries for the task markers (drawn off-axis)
+    \addlegendimage{only marks, mark=o, mark size=2.6pt, color=muted}\addlegendentry{TChiWZ}
+    \addlegendimage{only marks, mark=square, mark size=2.4pt, color=muted}\addlegendentry{T5Wg}
+    \addlegendimage{only marks, mark=triangle, mark size=3pt, color=muted}\addlegendentry{T2tt}
+
+    % Points: one series per (arm, task, pass); written out, since pgfplots expands loop variables late
+    \runseries{baseline-TChiWZ-fail}{o}{armbase}       \runseries{baseline-TChiWZ-pass}{*}{armbase}
+    \runseries{baseline-T5Wg-fail}{square}{armbase}    \runseries{baseline-T5Wg-pass}{square*}{armbase}
+    \runseries{baseline-T2tt-fail}{triangle}{armbase}  \runseries{baseline-T2tt-pass}{triangle*}{armbase}
+    \runseries{checker-TChiWZ-fail}{o}{armcheck}       \runseries{checker-TChiWZ-pass}{*}{armcheck}
+    \runseries{checker-T5Wg-fail}{square}{armcheck}    \runseries{checker-T5Wg-pass}{square*}{armcheck}
+    \runseries{checker-T2tt-fail}{triangle}{armcheck}  \runseries{checker-T2tt-pass}{triangle*}{armcheck}
+  \end{axis}
+\end{tikzpicture}

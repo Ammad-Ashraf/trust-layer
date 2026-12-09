@@ -1,0 +1,31 @@
+% ---------------------------------------------------------------------------
+% macros.tex — placeholders, letterhead and small helpers.
+% ---------------------------------------------------------------------------
+
+% Placeholders print on yellow so none is missed. Before submitting, replace
+% each one; a final check: search the PDF for nothing yellow.
+\newcommand{\fillin}[1]{\colorbox{yellow!45}{\strut\textsf{\small #1}}}
+
+\newcommand{\CB}{Collider-Bench\xspace}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+% Letterhead: name in accent sans, one muted contact line, a hairline.
+\newcommand{\letterhead}{%
+  \begingroup
+  {\sffamily\bfseries\fontsize{20}{24}\selectfont\color{accent}\ApplicantName\par}
+  \vspace{3pt}
+  {\sffamily\footnotesize\color{muted}%
+    \ApplicantCity\quad\textperiodcentered\quad
+    \href{mailto:\ApplicantEmail}{\ApplicantEmail}\quad\textperiodcentered\quad
+    \ApplicantPhone\par\vspace{1pt}
+    \href{https://\ApplicantGitHub}{\ApplicantGitHub}\quad\textperiodcentered\quad
+    \href{https://\ApplicantLinkedIn}{\ApplicantLinkedIn}\par}
+  \vspace{6pt}
+  {\color{rulegrey}\rule{\linewidth}{0.5pt}\par}
+  \endgroup
+  \vspace{4pt}
+}
+
+% Tinted panel for one key fact.
+\newtcolorbox{keypanel}{enhanced, colback=panel, colframe=rulegrey, boxrule=0.4pt, arc=2pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, fontupper=\small, before skip=6pt, after skip=6pt}

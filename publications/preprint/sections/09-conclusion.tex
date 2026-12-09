@@ -1,0 +1,4 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built the normalization checker that \CB proposes and tested it twice. On ledgers with known errors it is complete and precise: 28 of 28 injected errors caught, no false alarm. On real agents it changes nothing measurable: Sonnet~4.6 passes \SonnetBasePass/9 without it and \SonnetCheckPass/9 with it, Haiku~4.5 none in either arm. The gap between the two results is the finding. Real agents make their largest errors before normalization, where bookkeeping cannot see, and when the gate does catch an error they usually change the record rather than the physics. Verification that keeps pace with AI agents in science must check what they produced, not what they say they produced. We release every component, run and label so that the next checker can be measured against this one.

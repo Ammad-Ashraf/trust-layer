@@ -1,0 +1,48 @@
+% Figure 1: the checker in the agent's container (TikZ, no external image).
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    node distance=6mm and 8mm,
+    box/.style={draw=rulegrey, line width=0.5pt, fill=white, rounded corners=2pt,
+                align=center, inner sep=5pt, minimum height=9mm},
+    agent/.style={box, fill=panel, draw=accent!60, text width=25mm},
+    file/.style={box, text width=24mm, font=\ttfamily\scriptsize},
+    gate/.style={box, fill=accent, text=white, draw=accent, text width=24mm, font=\sffamily\footnotesize\bfseries},
+    chk/.style={box, text width=30mm},
+    flow/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, color=muted},
+    pass/.style={flow, color=armcheck},
+    fail/.style={flow, color=armbase},
+    lbl/.style={font=\sffamily\scriptsize, color=muted, fill=white, inner sep=1.5pt},
+  ]
+  % Agent column
+  \node[agent] (agent) {\textbf{Agent}\\[1pt]{\scriptsize \CC in the \CB container}};
+  \node[file, above right=3mm and 12mm of agent.east] (ledger) {record-quantity\\$\rightarrow$ ledger.yaml};
+  \node[file, below right=3mm and 12mm of agent.east] (bins) {results/*.yaml\\(per-bin yields)};
+
+  % Gate and checks
+  \node[gate, right=9mm of $(ledger.east)!0.5!(bins.east)$] (gate) {Stop-hook gate};
+  \node[chk, right=9mm of gate] (checks) {\textbf{C1} units\quad\textbf{C2} source\\\textbf{C3} complete\quad\textbf{C4} match\\\textbf{C5} carried through};
+
+  % Agent-visible inputs
+  \node[file, above=5mm of checks, text width=30mm] (prospino) {prospino\_scratch/\\(runs written by the agent)};
+  \node[file, below=5mm of checks, text width=30mm] (ctx) {task context\\(public task card only)};
+
+  % Outcomes
+  \node[box, below=12mm of gate, text width=24mm, draw=armcheck, text=armcheck] (stop) {\textbf{stop}\\[-1pt]{\scriptsize all pass, or 3 bounces}};
+
+  % Edges
+  \draw[flow] (agent.east) -- ++(5mm,0) |- (ledger.west);
+  \draw[flow] (agent.east) -- ++(5mm,0) |- (bins.west);
+  \draw[flow] (ledger.east) -- (gate.west |- ledger.east) -- (gate.west);
+  \draw[flow] (bins.east) -- (gate.west |- bins.east) -- (gate.west);
+  \draw[flow, <->] (gate) -- (checks);
+  \draw[flow] (prospino) -- (checks);
+  \draw[flow] (ctx) -- (checks);
+  \draw[pass] (gate) -- (stop);
+  \draw[fail] (gate.north) -- ++(0,13mm) -| node[lbl, pos=0.25] {fail: exit 2 + message (bounce $\le 3$)} (agent.north);
+
+  % Container frame
+  \begin{scope}[on background layer]
+    \node[draw=rulegrey, dashed, rounded corners=3pt, inner sep=5pt,
+          fit=(agent)(ledger)(bins)(gate)(checks)(prospino)(ctx)(stop)] {};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\section{Proposed summer project}
+\textbf{Goal:} a small, reusable verification layer that ties every number an agent reports to the evidence that produced it, and checks the number against that evidence.
+
+\begin{itemize}
+  \item \textbf{Provenance log.} Record every tool call the agent makes (command, inputs, output files with hashes) in an append-only log outside the agent's reach.
+  \item \textbf{File-anchored checks.} A cross-section must match a generator or calculator output in the log, including process and charge channels; an efficiency must name the event file it came from, with $N_{\text{gen}}$ equal to that file's event count; the masses must be read from the generated events' header; the reported bins must match the histogram file the analysis wrote.
+  \item \textbf{Plausibility checks.} Simple physics sanity checks on the simulation itself, such as the invisible-particle list of the detector card and the efficiency against a truth-level estimate, aimed at the upstream errors that dominated my study.
+  \item \textbf{Measurement.} The same protocol as before (with and without, fixed in advance), on tasks not used to design the checks, with honest reporting of runs that pass only after the bounce limit.
+\end{itemize}
+
+\textbf{Success means} that file-anchored checks catch what label-based ones missed, that gaming routes such as relabelling no longer pass, and that the result is measured, not asserted. A negative result is also a result, and will be reported as one.

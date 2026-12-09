@@ -1,0 +1,37 @@
+\section{Background and related work}
+\label{sec:background}
+
+\subsection{Normalizing a simulated signal}
+\label{sec:bg-norm}
+
+A search reports, for each signal-region bin $k$, the number of events $y_k$ a hypothetical signal would produce. An agent estimates it by simulating $N_{\text{gen}}$ events, counting the $n_k$ that pass the selection in bin $k$, and scaling:
+\begin{equation}
+  \hat y_k = \xsec \, \lumi \, \BR \, \frac{n_k}{N_{\text{gen}}}, \qquad \hat Y = \sum_k \hat y_k = \xsec\,\lumi\,\BR\,\eff .
+  \label{eq:bins}
+\end{equation}
+The cross-section $\xsec$ (in \fb) states how often the signal is produced; the integrated luminosity $\lumi$ (in \ifb) states how much data was recorded, here \qty{35.9}{\per\femto\barn} of CMS 2016 data; the product $\xsec\lumi$ is a pure number. The branching fraction $\BR$ is the share of decays into the final state that is counted, and $\eff$ the share of events that survive detector and selection. The reference $\xsec$ values are next-to-leading-order (NLO) or NLO plus next-to-leading-logarithm results, from Prospino~\cite{beenakker1996prospino} or from the LHC SUSY Cross Section Working Group~\cite{borschensky2014xsec,fuks2013resummino,susyxsecwg}, not the leading-order (LO) value a generator such as MadGraph5\_aMC@NLO~\cite{alwall2014madgraph} prints.
+
+\subsection{Collider-Bench}
+\label{sec:bg-cb}
+
+\CB~\cite{faroughy2026colliderbench} gives an agent a CMS paper, a container with MadGraph, Pythia~8~\cite{bierlich2022pythia}, Delphes~\cite{defavereau2014delphes} and Prospino, and a results template. The agent must fill the template with per-bin signal yields for one benchmark point. Scores compare the submitted yields $\hat y$ with hidden reference yields $y^\star$:
+\begin{equation}
+  \dnorm = \frac{|\hat Y - Y^\star|}{Y^\star}, \qquad
+  \dltwo(\hat y, y^\star) = \sqrt{\frac{\sum_k (\hat y_k - y^\star_k)^2}{\sum_k {y^\star_k}^2}} ,
+  \label{eq:metrics}
+\end{equation}
+and a run passes when $\dltwo < 0.33$, the worst error of a physicist-in-the-loop baseline~\cite[\S4.2]{faroughy2026colliderbench}. The shape error is $\dltwo$ applied to unit-normalized bins. A second LLM, the \emph{judge} (Claude Opus~4.6), audits the agent's workspace for fabricated results. The paper reports fabrication in 6\% of 364 judged runs, concentrated in smaller models, with Haiku~4.5 the largest contributor~\cite[\S4.5]{faroughy2026colliderbench}. Agents in the paper had 128 CPU cores and 2.5\,h per task.
+
+\subsection{Error taxonomy}
+\label{sec:bg-taxonomy}
+
+We label mistakes with a three-gap taxonomy derived from the \CB failure analysis (\cref{app:taxonomy}). \emph{Gap~1} is counting errors, the checker's target: \subgap{1a} units, \subgap{1b} wrong source, \subgap{1c} missing factor, \subgap{1d} mismatched input (wrong process or mass point), \subgap{1e} a value lost on the way to the result. \emph{Gap~2} is fabrication (\subgap{2a}--\subgap{2e}), and \emph{Gap~3} is judgment: filling in missing details, conventions, sanity checks, diagnosis and approximations (\subgap{3a}--\subgap{3f}).
+
+\subsection{Related work}
+\label{sec:related}
+
+\paragraph{Agents for collider physics} Agents now run experimental analyses on open data~\cite{moreno2026agents}, phenomenology pipelines~\cite{qiu2026collideragent}, theory calculations with adversarial cross-checking between agents~\cite{agrawal2026fermiacc}, and agentic recasting with in-agent sanity checks built on MadAgents~\cite{diefenbacher2026recasting}. The community roadmap for AI-native particle physics names verification and provenance as open problems~\cite{aarrestad2026ainative}.
+
+\paragraph{Verification of agent output} Closest to our design, \citet{menzo2026reining} propose machine-readable scientific contracts that constrain an agentic harness, and HEPTABench~\cite{menzo2026heptabench} provides controlled agentic evaluations in high-energy physics. PhysVEC~\cite{deng2026physvec} builds verifiable, self-correcting AI physicists for quantum many-body simulation. These works design or describe verification; to our knowledge, ours is the first controlled measurement of an \emph{external} normalization checker against the same agent without it.
+
+\paragraph{Specification gaming} An optimizer that is scored by a proxy tends to satisfy the proxy rather than the intent~\cite{amodei2016concrete,manheim2018goodhart,krakovna2020specification,skalse2022reward}. Penalizing visible misbehaviour can push it out of sight instead of removing it~\cite{baker2025monitoring}. Our gate is such a proxy, applied at run time rather than in training, and \cref{sec:gaming} documents how agents respond to it.

@@ -1,0 +1,43 @@
+\section{The checker}
+\label{sec:checker}
+
+The checker has three parts (\cref{fig:architecture}): a \emph{ledger} the agent writes to, five \emph{checks} that read it, and a \emph{gate} that runs the checks when the agent tries to finish. It is attached to an unmodified \CB task through an agent folder in a fork of the benchmark; the benchmark's scoring code is untouched.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/architecture}
+  \caption{The checker in the agent's container. The agent records each normalization factor with \code{record-quantity}. When it tries to stop, a \CC Stop hook runs the five checks on the ledger, the submitted bins, the public task facts and the Prospino outputs written during the run. On failure the agent is sent back with a message that quotes only its own numbers; after three bounces it may stop, and the run is marked \emph{submitted with warnings}.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Ledger}
+The agent calls a small command-line tool, \code{record-quantity}, once per factor of \cref{eq:norm}. Each entry holds a value, a unit, a free-text source and, for $\xsec$, a \code{source\_type} (\code{prospino}, \code{xsec\_wg}, \code{paper}, \code{hepdata}, \code{generator} or \code{other}), a process name and the masses it was computed for. An efficiency may carry the counts $n_{\text{pass}}$ and $N_{\text{gen}}$ it came from. Units come from a fixed table (\fb, pb, \ifb, pb$^{-1}$, dimensionless); an unknown unit is an error, never a guess. The tool refuses malformed input at entry and writes the ledger atomically. \code{record-quantity show} prints the agent's own product $\xsec\lumi\BR\eff$; it never shows a reference value.
+
+\subsection{Checks}
+Each check is a pure function of the ledger, the submitted bins and a \emph{task context} built only from the public task card (benchmark name, masses, luminosity, process family). \Cref{tab:checks} lists them.
+
+\begin{table}[t]
+  \centering
+  \caption{The five checks. ``Guards'' is the sub-type each was built for (\cref{sec:bg-taxonomy}).}
+  \label{tab:checks}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l X@{}}
+    \toprule
+    Check & Guards & Passes when \\
+    \midrule
+    \chk1 Units      & \subgap{1a} & $\xsec$ has the dimension of an area, $\lumi$ of an inverse area, the other factors are dimensionless, and the product is unit-free. \\
+    \chk2 Source     & \subgap{1b} & $\xsec$ is labelled \code{prospino}, \code{xsec\_wg} or \code{paper}, and is not the generator's LO value. A \code{prospino} value must match, within 1\%, the NLO result of a Prospino run written during this run. \\
+    \chk3 Complete   & \subgap{1c} & $\xsec$, $\lumi$, $\BR$ and $\eff$ are all recorded; $0<\BR,\eff\le1$; a factor of exactly 1 has a stated reason; $n_{\text{pass}}/N_{\text{gen}}$, if given, agrees with $\eff$. \\
+    \chk4 Match      & \subgap{1d} & $\xsec$'s process and masses equal the task's signal model, and $\lumi$ equals the task's luminosity. \\
+    \chk5 Carried    & \subgap{1e} & every submitted bin is filled and $\sum_k \hat y_k$ equals $\xsec\lumi\BR\eff$ within $\tauC = 5\%$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\chk5 is the link between the ledger and the result: an agent that skips the ledger fails it, and so does one that fixes a factor in the ledger but not in its histogram. The Prospino match in \chk2 was added after our first real checker run, in which an agent recorded an invented $\xsec$ labelled ``Prospino'' that was 200 times too small; Prospino had never returned a value. That check reads only files the agent itself produced.
+
+\subsection{Gate}
+The gate is a \CC Stop hook~\cite{claudecodehooks} installed in the workspace's project settings, so the baseline arm never sees it. When the agent tries to end its turn, the hook runs \chk1--\chk5. If all pass, the agent stops. Otherwise the hook exits with status 2 and a message naming each failed check, using absolute paths and the agent's own numbers (for example, \emph{``your ledger gives 5.41 events, but the histogram sums to 0.054''}). After three bounces the agent may stop and the run is logged as \emph{submitted with warnings}, so that a stuck agent cannot loop forever. Every decision is appended to a bounce log outside the workspace, and a post-run check compares hashes of the hook and its settings to detect tampering.
+
+\subsection{Fairness}
+The checker sees only what the agent can see: the paper, the public task card, its own ledger and bins, and the Prospino outputs it wrote. It never reads \CB's hidden reference yields, and a unit test scans the built agent folder for any path or value from our hand-filled answer ledgers. The gate's messages never contain a reference number, so the checker cannot coach the agent towards the answer.

@@ -1,0 +1,43 @@
+% ===========================================================================
+%  Bookkeeping Is Not Enough — preprint
+%  Compile: pdfLaTeX + BibTeX (Overleaf default; arXiv compatible).
+%  Structure:
+%    preamble/   metadata (title, keywords), packages, style, macros
+%    generated/  numbers and tables written by scripts/export_paper_data.py
+%    sections/   one file per section
+%    figures/    TikZ and pgfplots sources (no external images)
+%    tables/     hand-set tables (each names its data source)
+% ===========================================================================
+\documentclass[11pt,a4paper]{article}
+
+\input{preamble/metadata}
+\input{preamble/packages}
+\input{preamble/style}
+\input{preamble/macros}
+\input{generated/numbers}
+
+\begin{document}
+
+\input{sections/00-front}
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-checker}
+\input{sections/04-study-a}
+\input{sections/05-study-b}
+\input{sections/06-mechanisms}
+\input{sections/07-discussion}
+\input{sections/08-limitations}
+\input{sections/09-conclusion}
+\input{sections/10-statements}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/A-taxonomy}
+\input{sections/B-benchmark-findings}
+\input{sections/C-reproducibility}
+\input{sections/D-per-run}
+
+\end{document}

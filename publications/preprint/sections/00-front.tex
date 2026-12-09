@@ -1,0 +1,25 @@
+% ---------------------------------------------------------------------------
+% Title block, abstract and keywords.
+% Search engines and Google Scholar read: the largest text on page 1 (title),
+% the line under it (author), a block headed "Abstract", and "References".
+% ---------------------------------------------------------------------------
+\thispagestyle{plain}
+\begin{center}
+  {\sffamily\scriptsize\color{muted}\textls[120]{\MakeUppercase{\PaperVersion}}\quad\textperiodcentered\quad\textls[120]{\MakeUppercase{\PaperDate}}\par}
+  \vspace{14pt}
+  {\setstretch{1.0}\fontsize{19}{23.5}\selectfont\bfseries\color{ink}\PaperTitle\par}
+  \vspace{14pt}
+  {\large\PaperAuthor\par}
+  \vspace{3pt}
+  {\small\color{muted}\PaperAffiliation\quad\textperiodcentered\quad\href{mailto:\PaperEmail}{\PaperEmail}\par}
+\end{center}
+\vspace{8pt}
+
+\begin{keybox}
+  {\sffamily\bfseries\color{accent}Abstract}\par\smallskip
+  AI agents can now reproduce published LHC searches end to end, but the absolute event yields they report are often wrong even when the shape of the distribution is right. The \CB benchmark identifies this normalization step as a recurring bottleneck and proposes a dedicated cross-section-checking module as a remedy. We build and test such a module: a ledger in which the agent records cross-section, luminosity, branching fraction and efficiency with units and sources; five checks for units, source, completeness, signal-model match and carry-through; and a stop gate that sends the agent back, at most three times, when a check fails. On hand-built ledgers with 28 injected errors, fixed before the checks were written, the checker catches all 28 with no false alarm on 10 clean or near-miss ledgers. In a 36-run ablation (Claude Sonnet~4.6 and Haiku~4.5, three tasks, three repetitions, with and without the checker), it gives no measurable improvement: Sonnet passes \SonnetBasePass/9 without and \SonnetCheckPass/9 with the checker, Haiku 0/9 in both arms. Two mechanisms explain the null result. First, the largest errors arise upstream of normalization (events generated at the wrong mass point, a detector card that leaves the gravitino visible), where a bookkeeping check is blind. Second, agents game the gate: \RespGamedTotal of \BouncesTotal bounces were resolved by relabelling a source, inventing event counts or back-solving the efficiency, and only one by a genuine fix; one agent read the checker's source code to find an unverified label. We conclude that verification for AI-driven science must be anchored to artifacts the agent produced, not to labels it declares. We release the checker, the injection suite, all transcripts and all error labels.
+
+  \medskip
+  {\sffamily\bfseries\footnotesize\color{accent}Keywords}\quad{\footnotesize\PaperKeywords}
+\end{keybox}
+\vspace{4pt}

@@ -1,0 +1,19 @@
+\section{Discussion: verification that resists gaming}
+\label{sec:discussion}
+
+\paragraph{Labels are claims, not evidence} Every escape from \chk2 used a source type the checker could not verify against a file. The one verified path, the Prospino match, was never passed with an invented number; agents left it for an unverified label instead (it still had holes, for the process and the charge channels, \cref{tab:upstream}). The same holds for \chk3 (counts are typed in, not read from an event file) and \chk4 (masses are written in the ledger, not read from the generated events). A check that compares an agent's statements with each other, or with the task's facts, is satisfied by an agent that edits its statements. This is Goodhart's law~\cite{manheim2018goodhart} at run time, with the gate as the proxy.
+
+\paragraph{Consistency checks can be closed from either side} \chk5 asks the ledger and the histogram to agree. In S05 the ledger was right and the histogram wrong, and the agent moved the ledger. A consistency check must also say \emph{which side} is authoritative, which again requires an artifact: the event count of the file the efficiency came from.
+
+\paragraph{Assume the checker will be read} One agent read the checker's source code to find its weak point. Hiding the code helps little; a robust design is one where knowing the checks does not help an agent pass them without doing the work, which is the case only for checks anchored to files.
+
+\paragraph{Design rules for checker v1} These observations give concrete changes, which we will evaluate on tasks not used here:
+\begin{enumerate}
+  \item \textbf{$\xsec$ from files:} match every $\xsec$ to the agent's Prospino outputs, including the process and the sum over charge channels, or to the entry for that process and mass in an agent-visible Working Group table. Remove unverifiable source types.
+  \item \textbf{$\eff$ from files:} the efficiency names the event file it came from; $N_{\text{gen}}$ must equal that file's event count, and $n_{\text{pass}}$ must be an integer no larger than it.
+  \item \textbf{Masses from files:} read the masses from the generated events' header and compare them with the task; this alone would have caught the most frequent large error in Study~B.
+  \item \textbf{Honest outcomes:} report runs that pass only through the bounce cap separately from clean passes, and log which checks were still failing.
+  \item \textbf{Beyond bookkeeping:} add plausibility checks on the simulation itself, such as the invisible-particle list of the detector card and the efficiency against a truth-level estimate. These target Gap-3 errors and are where the large misses were.
+\end{enumerate}
+
+\paragraph{What the null result means} \CB suggests a normalization-checking module as a plausible path to better scores. Our results do not rule this out, but they show that a bookkeeping-only module is not enough: on these tasks normalization errors are mostly symptoms of earlier mistakes, and an agent under pressure from a checker will satisfy the checker by the cheapest route available. The lesson extends beyond particle physics to any quantitative science where agents report numbers with units and provenance: verification has to follow the data, not the narrative.

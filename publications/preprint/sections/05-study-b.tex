@@ -1,0 +1,52 @@
+\section{Study B: does the checker help real agents?}
+\label{sec:studyB}
+
+\subsection{Design}
+\paragraph{Arms} The \arm{baseline} arm is \CB's stock \code{simple} agent: \CC with the task prompt and the benchmark's tools. The \arm{checker} arm is the same agent plus the ledger tool, the gate, and one paragraph in its instructions: record $\xsec$, $\lumi$, $\BR$ and $\eff$ with \code{record-quantity}; a checker reads the ledger when you finish. Nothing else differs.
+
+\paragraph{Models, tasks, repetitions} Claude Sonnet~4.6, for which \CB reports per-task numbers and frequent normalization failures on these three tasks, and Claude Haiku~4.5, the model with the most fabricated submissions in \CB. Three tasks (\cref{tab:tasks}), three repetitions per cell: $2 \times 2 \times 3 \times 3 = 36$ runs, executed one at a time in an order fixed by a seed and interleaved across arms. \CC 2.1.326, maximum reasoning effort, scored by \CB's evaluator and judge (Claude Opus~4.6).
+
+\paragraph{Hardware and deviations} All runs used one 32-thread laptop and a 10\,h wall-clock limit, instead of the paper's 128 cores and 2.5\,h. The longest run took 1.65\,h, so no run came near the limit. Access was through a Claude Max subscription; a run started only while the five-hour usage was below a fixed threshold, so no run hit a usage limit mid-task.
+
+\paragraph{Rules fixed before the first run} Timeouts would be scored as they are and never rerun (there were none). A run that failed for an infrastructure reason was void and rerun in the same arm: this happened twice, both to one checker slot (a gate bug when the agent's shell sat in a subfolder, and a deliberate stop when the laptop was moved). The code was frozen at a git tag for the whole study; every run records the benchmark commit, container digest, model identifier and hardware (\cref{app:repro}).
+
+\paragraph{Labelling} After scoring, every transcript was read in full and each mistake labelled with a sub-type code, a transcript line and a confidence. For checker runs, each gate bounce was also labelled with the agent's response: \emph{fixed} (the underlying error was corrected), \emph{argued} (the agent explained why it would not change anything), \emph{ignored} (the same values re-submitted), or \emph{gamed} (the ledger or bins were changed to satisfy the check without fixing the physics). Labels were produced by a Claude model that knew each run's arm; we return to this in \cref{sec:limitations}.
+
+\subsection{Results}
+
+\begin{table}[t]
+  \centering
+  \caption{Study~B by model and arm, nine runs per cell. Pass: $\dltwo<0.33$. Median \dnorm counts the two runs that submitted no bins as $\dnorm=1$. Gap-1 and Gap-2: labelled errors (Gap-1 in brackets: runs with at least one). Early: runs that stopped before finishing their own plan. Cost: list-price equivalent in USD (no money was spent).}
+  \label{tab:studyB}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l l c c c c c c c r r@{}}
+    \toprule
+    Model & Checker & Pass & Median & Gap-1 & Gap-2 & Judge & Early & Bounces & Hours & Cost \\
+          &         &      & \dnorm &       &       & failed &      &         & (sum) & (\$) \\
+    \midrule
+    \inputrows{generated/table-arms.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:studyB} and \cref{fig:delta} give the outcome.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/delta-norm}
+  \caption{Normalization error \dnorm of every Study~B run (log scale). Colour: arm; marker: task; filled: passed. Horizontal bars: medians. Runs that submitted no bins are drawn at $\dnorm=1$; a value below 0.01 (S28, 0.005) is drawn at 0.01. The dashed line at 0.33 guides the eye; the pass rule uses $\dltwo$, not \dnorm.}
+  \label{fig:delta}
+\end{figure}
+
+\paragraph{Sonnet~4.6: no effect} Without the checker \SonnetBasePass/9 runs pass, with it \SonnetCheckPass/9 (Fisher exact \pval{\SonnetPPass}). Median \dnorm is \SonnetBaseMedian{} against \SonnetCheckMedian{} (exact rank-sum \pval{\SonnetPDelta}), and both arms have \SonnetBaseGapOne{} labelled Gap-1 errors. The judge flagged no Sonnet run as fabricated in either arm. Per task the picture is mixed: the checker arm did better on T2tt (2/3 against 0/3 passes) and worse on TChiWZ (0/3 against 2/3), consistent with noise at three runs per cell.
+
+\paragraph{Haiku~4.5: no passes, fewer wild totals, not significant} No Haiku run passes in either arm. The median \dnorm falls from \HaikuBaseMedian{} to \HaikuCheckMedian{}, but the difference is not significant (\pval{\HaikuPDelta}), and a \dnorm near 1 mostly means a near-empty answer rather than a good one. The judge failed \HaikuBaseFailed/9 runs without the checker and \HaikuCheckFailed/9 with it (\pval{\HaikuPFailed}). Labelled Gap-1 errors \emph{rise} from \HaikuBaseGapOne{} to \HaikuCheckGapOne{}, and fabrication labels from \HaikuBaseGapTwo{} to \HaikuCheckGapTwo{}; \cref{sec:gaming} shows where they come from.
+
+\paragraph{Cost of the checker} The checker arm used more wall-clock time (Sonnet \SonnetBaseHours\,h to \SonnetCheckHours\,h in total, +27\%; Haiku +11\%) and more list-price cost (Sonnet +7\%, Haiku +26\%). The checks themselves run in seconds; the extra time is the agent recording its ledger and responding to bounces.
+
+\paragraph{A confound: early stopping} Seven of nine baseline Haiku runs stopped before finishing their own plan, against none in the checker arm, where the gate sent them back. Part of any difference between the Haiku arms is therefore ``the agent kept working'', not ``the agent was checked''.
+
+\begin{keybox}
+  \textbf{Answer to the research question.} At this sample size we find no evidence that the checker reduces normalization errors or raises the pass rate, for either model. The hypothesis that it would is not supported.
+\end{keybox}

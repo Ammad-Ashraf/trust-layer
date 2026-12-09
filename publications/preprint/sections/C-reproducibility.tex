@@ -1,0 +1,31 @@
+\section{Reproducibility}
+\label{app:repro}
+
+\begin{table}[h]
+  \centering
+  \caption{Everything pinned for Study~B. Each run's \code{manifest.yaml} records the same values.}
+  \label{tab:pins}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    Item & Value \\
+    \midrule
+    Checker code        & git tag \code{study-b-v1} (commit \code{42404c8}); unchanged for all 36 runs \\
+    \CB                 & fork \code{Ammad-Ashraf/Collider-Bench}, branch \code{trust-layer}, commit \code{8c81028} (upstream plus the agent folder and the time limit) \\
+    Container           & \code{ghcr.io/dfaroughy/lhc-bench@sha256:8820ecd3\ldots{}3c01f} \\
+    Agent runtime       & \CC 2.1.326, maximum reasoning effort, no MCP servers \\
+    Models              & \code{claude-sonnet-4-6}, \code{claude-haiku-4-5}; judge \code{claude-opus-4-6} \\
+    Hardware            & one laptop, 24 cores / 32 threads, Linux; 10\,h limit per run \\
+    Checker settings    & $\tauC=0.05$ (fixed before Study~A), at most 3 bounces \\
+    Run order           & fixed by seed 20261127; pilot first, then blocks by repetition \\
+    Study~A             & git tag \code{study-a-v2}; hand ledgers from public CMS cut-flow tables and Working Group cross-sections \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Every number in this paper is generated from the run records by three commands, run from the repository root:
+\begin{itemize}
+  \item \code{python -m trustlayer.report study-a} (Study~A tables);
+  \item \code{python -m trustlayer.report study-b} (Study~B tables);
+  \item \code{python scripts/export\_paper\_data.py} (the tables, figure data and number macros in \code{generated/}).
+\end{itemize}

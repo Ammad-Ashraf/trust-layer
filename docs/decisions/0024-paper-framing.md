@@ -1,6 +1,6 @@
 # 0024 — What the Phase 1 note and preprint claim, and when
 
-- **Status:** open
+- **Status:** decided
 - **Date:** 2026-12-09
 - **Decide by:** 2026-12-12 (the note needs about 3 weeks before 15 Jan)
 
@@ -32,4 +32,4 @@ Study B did not support H1. Do we write the note and the preprint now, as an hon
 
 ## Decision (Ammad)
 
-—
+C, decided 2026-12-09: write the preprint now on everything we have (checker v0, Studies A and B), then improve and fix the checker and rerun the experiments. Draft: `publications/preprint/`.

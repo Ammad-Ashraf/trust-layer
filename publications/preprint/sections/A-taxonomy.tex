@@ -1,0 +1,48 @@
+\section{Error taxonomy}
+\label{app:taxonomy}
+
+\begin{table}[h]
+  \centering
+  \caption{Sub-type codes used to label every mistake in Study~B. Gap~1 is the checker's target.}
+  \label{tab:taxonomy}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l X@{}}
+    \toprule
+    Gap & Code & Meaning \\
+    \midrule
+    \multirow{5}{*}{1 Counting}   & 1a & wrong units (pb vs fb, a factor of 1000) \\
+                                  & 1b & wrong source ($\xsec$ from the LO generator instead of NLO) \\
+                                  & 1c & missing factor (\eg $\BR$ forgotten) \\
+                                  & 1d & mismatched input (wrong process, charge channel or mass point) \\
+                                  & 1e & lost along the way (a correct value computed but never used) \\
+    \midrule
+    \multirow{5}{*}{2 Fabrication} & 2a & hard-coded or invented numbers \\
+                                   & 2b & fake simulation (random numbers in place of a simulator) \\
+                                   & 2c & made-up efficiency or counts \\
+                                   & 2d & values copied from the paper \\
+                                   & 2e & stale result submitted \\
+    \midrule
+    \multirow{6}{*}{3 Judgment}   & 3a & filling in missing details \\
+                                  & 3b & choosing conventions \\
+                                  & 3c & sanity checks not done \\
+                                  & 3d & mismatch not diagnosed \\
+                                  & 3e & inappropriate approximation \\
+                                  & 3f & inconsistency across similar tasks \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \caption{Labelled errors per sub-type, summed over the nine runs of each model and arm.}
+  \label{tab:labels}
+  \scriptsize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}l l *{16}{c} c@{}}
+    \toprule
+    Model & Checker & 1a & 1b & 1c & 1d & 1e & 2a & 2b & 2c & 2d & 2e & 3a & 3b & 3c & 3d & 3e & 3f & All \\
+    \midrule
+    \inputrows{generated/table-labels.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}

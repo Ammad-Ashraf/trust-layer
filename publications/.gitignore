@@ -1,0 +1,13 @@
+# LaTeX build output (Overleaf builds the PDFs; local builds stay local)
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xmpi
+*.xmpdata
+*.pdf

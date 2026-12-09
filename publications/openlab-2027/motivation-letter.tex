@@ -1,0 +1,33 @@
+% ===========================================================================
+%  Motivation letter — CERN openlab Summer Student Programme 2027
+%  Compile with pdfLaTeX. In Overleaf, set this file as the main document
+%  (Menu > Main document). Upload as PDF labelled "Motivation letter".
+%  The call asks for a motivation letter "with an indication of the preferred
+%  area of work"; the subject line and the fourth paragraph give it.
+% ===========================================================================
+\documentclass[11pt,a4paper]{article}
+\input{preamble/metadata}
+\input{preamble/packages}
+\input{preamble/style}
+\input{preamble/macros}
+\hypersetup{pdftitle={\LetterTitle}, pdfsubject={Motivation letter with preferred area of work: \PreferredArea}}
+
+\begin{document}
+\letterhead
+
+% A blank line between inputs keeps each file its own paragraph.
+\input{letter/00-address}
+
+\input{letter/01-opening}
+
+\input{letter/02-what-i-built}
+
+\input{letter/03-what-i-found}
+
+\input{letter/04-what-i-want-to-work-on}
+
+\input{letter/05-why-openlab}
+
+\input{letter/06-closing}
+
+\end{document}

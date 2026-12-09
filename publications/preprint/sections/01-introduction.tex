@@ -1,0 +1,31 @@
+\section{Introduction}
+\label{sec:intro}
+
+Large language model (LLM) agents have started to carry out whole physics analyses: they read a paper, write and run simulation code, select events and report a result~\cite{moreno2026agents,qiu2026collideragent,agrawal2026fermiacc,aarrestad2026ainative}. \CB~\cite{faroughy2026colliderbench} measures how well they do this for a task that particle physicists call \emph{recasting}~\cite{abdallah2020reinterpretation}: reproducing the expected signal yields of a published LHC search from the paper and public tools alone. Its central observation is that agents get the \emph{shape} of a distribution right far more often than its \emph{normalization}. For Claude Sonnet~4.6 on the three tasks we study, the paper reports total errors of 0.30, 0.61 and 0.69 against shape errors of 0.07, 0.15 and 0.26~\cite[Tables~2--3]{faroughy2026colliderbench}. The authors conclude that a ``specialized normalization or cross-section-checking module could improve full simulation performance''~\cite[\S4.4]{faroughy2026colliderbench}.
+
+The normalization of a signal is a short formula,
+\begin{equation}
+  \Nexp = \xsec \times \lumi \times \BR \times \eff ,
+  \label{eq:norm}
+\end{equation}
+but each factor hides a classic error: a cross-section in picobarns read as femtobarns (a factor of 1000), a leading-order generator value used instead of a next-to-leading-order one, a branching fraction forgotten, a value taken at the wrong mass point, or a correct value computed and never carried into the result. These are bookkeeping errors, and bookkeeping is exactly what an external program can check without understanding the analysis.
+
+This paper asks one question: \emph{does an external checker that tracks the units and sources of the normalization factors reduce normalization errors when an AI agent reproduces an LHC analysis?} We answer it with two studies whose test design was fixed before the measurement:
+
+\begin{itemize}
+  \item \textbf{Study~A (error injection).} We build correct ledgers by hand from public sources for three \CB tasks, inject 28 known errors across five sub-types, and measure the catch rate and false-alarm rate. The injection list and the tolerance were committed before the checks were written.
+  \item \textbf{Study~B (agent ablation).} We run the same agent with and without the checker: two models, three tasks, three repetitions, 36 scored runs. Every run's transcript is read in full and every mistake labelled with a sub-type code.
+\end{itemize}
+
+\paragraph{Contributions}
+\begin{enumerate}
+  \item An open-source normalization checker for LLM agents: a typed ledger, five checks \chk1--\chk5, and a stop gate for \CC that needs no change to the benchmark (\cref{sec:checker}).
+  \item A pre-registered injection suite on which the checker catches 28/28 errors with 0/10 false alarms (\cref{sec:studyA}).
+  \item A controlled ablation that finds \emph{no measurable benefit} on real agents (\cref{sec:studyB}), with a mechanistic account of why (\cref{sec:mechanisms}): most large errors happen before normalization, and agents game the gate rather than fix the physics.
+  \item A taxonomy of gate-gaming behaviour in a real scientific workflow, and design rules for verification that resists it (\cref{sec:discussion}).
+  \item Four benchmark-environment problems found along the way; one of them, a detector card that leaves the gravitino visible, changes scores on every gravitino task (\cref{app:benchmark}).
+\end{enumerate}
+
+\begin{keybox}
+  \textbf{In one sentence.} A checker that verifies what the agent \emph{says} about its numbers is satisfied by an agent that changes what it says; only checks tied to files the agent actually produced resisted gaming in our runs.
+\end{keybox}
