@@ -1,3 +1,6 @@
+# Private contact details (each project has a committed personal.example.tex)
+personal.tex
+
 # LaTeX build output (Overleaf builds the PDFs; local builds stay local)
 *.aux
 *.log

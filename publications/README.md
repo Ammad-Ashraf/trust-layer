@@ -16,7 +16,8 @@ Everything we write for readers outside this repo: the preprint and the CERN ope
 
 ## How the files are organised
 
-- `preamble/metadata.tex`: title, author, contact, keywords. **Edit names, e-mail and affiliation here only**; they flow into the title block and the PDF metadata.
+- `preamble/metadata.tex`: title, author, affiliation, links, keywords. **Edit these here only**; they flow into the title block and the PDF metadata.
+- `preamble/personal.tex`: e-mail and phone. **Git-ignored** so they never reach GitHub; `personal.example.tex` is the committed template. Include `personal.tex` when you zip a folder for Overleaf.
 - `preamble/packages.tex`, `style.tex`, `macros.tex`: fonts (Libertinus + Inconsolata), spacing, colours, headings, helpers. Change the look here, never in the sections.
 - `sections/` (preprint), `letter/` and `brief/` (openlab): one file per section, so a section can be rewritten or reordered without touching the rest.
 - `preprint/generated/`: numbers, tables and plot data written by `python scripts/export_paper_data.py` from the run records. **Never edit by hand**; rerun the script. The text uses macros such as `\SonnetBasePass` from `generated/numbers.tex`, so text and tables can't disagree.
@@ -38,13 +39,13 @@ Everything we write for readers outside this repo: the preprint and the CERN ope
 ## Before anything is sent or posted
 
 **Preprint**
-- [ ] Fill `preamble/metadata.tex`: affiliation, e-mail. Fill the acknowledgement placeholder (Israr's full name).
+- [ ] Fill the acknowledgement placeholder (Israr's full name) in `sections/10-statements.tex`.
 - [ ] Make the repo public (or change the availability statement), after a secret scan of the run folders.
 - [ ] Report the host-settings issues to the Collider-Bench authors first (appendix B promises this).
 - [ ] Re-search arXiv for new related work the day before posting.
 
 **openlab (deadline 21 Jan 2027, 23:59 Geneva; the form can't be saved)**
-- [ ] Fill every yellow placeholder: university, degree, year, contact details, months worked, background sentence.
-- [ ] Confirm eligibility: at least 3 years of full-time study by summer 2027, and still enrolled through the summer.
+- [ ] **Eligibility first:** the CV shows graduation in Dec 2026, but openlab requires being a registered full-time student throughout the summer stay. Confirm enrolment for June–Aug 2027 (or ask openlab) before submitting.
+- [ ] Read the letter once more for tone; details now come from the CV (Islamabad, FAST-NUCES, BS Software Engineering, final year).
 - [ ] Documents as PDFs, labelled: CV (English), transcript (unprotected PDF), enrolment certificate, one academic reference letter (< 12 months old), motivation letter; optional: preprint and research brief.
 - [ ] Paste `form-message.md` into the "message to the hiring manager" field.

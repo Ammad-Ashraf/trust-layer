@@ -1,18 +1,20 @@
 % ---------------------------------------------------------------------------
 % metadata.tex — applicant details and search metadata in ONE place.
-% Replace every value marked FILL IN. While \fillin{...} placeholders remain,
-% they print on a yellow background so none is missed; see macros.tex.
+% Private contact details (e-mail, phone) live in preamble/personal.tex,
+% which git ignores. Copy personal.example.tex to personal.tex and fill it;
+% without it the example's placeholders are used.
 % ---------------------------------------------------------------------------
 
+\InputIfFileExists{preamble/personal.tex}{}{\input{preamble/personal.example.tex}}
+
 \newcommand{\ApplicantName}{Ammad Ashraf}
-\newcommand{\ApplicantEmail}{your.name@example.org}               % FILL IN
-\newcommand{\ApplicantPhone}{+00 000 000 0000}                    % FILL IN (or delete the line in the letterhead)
-\newcommand{\ApplicantCity}{City, Country}                        % FILL IN
+\newcommand{\ApplicantCity}{Islamabad, Pakistan}
+\newcommand{\ApplicantWebsite}{ammad-ashraf.dev}
 \newcommand{\ApplicantGitHub}{github.com/Ammad-Ashraf}
-\newcommand{\ApplicantLinkedIn}{linkedin.com/in/your-profile}     % FILL IN (or delete)
-\newcommand{\ApplicantUniversity}{\fillin{University name}}       % FILL IN
-\newcommand{\ApplicantDegree}{\fillin{B.Sc. in Computer Science}} % FILL IN
-\newcommand{\ApplicantYear}{\fillin{third}}                       % FILL IN: year of study in June 2027
+\newcommand{\ApplicantLinkedIn}{linkedin.com/in/ammadashraf}
+\newcommand{\ApplicantUniversity}{FAST National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad}
+\newcommand{\ApplicantDegree}{BS Software Engineering}
+\newcommand{\ApplicantStatus}{final-year}
 \newcommand{\RepoURL}{https://github.com/Ammad-Ashraf/trust-layer}
 
 \newcommand{\Programme}{CERN openlab Summer Student Programme 2027}
