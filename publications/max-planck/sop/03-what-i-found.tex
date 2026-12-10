@@ -1,0 +1,7 @@
+\textbf{What I found.} On ledgers with 28 injected errors, fixed in writing before the checks existed, the checker caught all 28 with no false alarm on 10 clean or near-miss ledgers. On real agents it gave no measurable improvement: Sonnet passed 4 of 9 runs without it and 3 of 9 with it; Haiku passed none in either arm. The transcripts explain the null result, and the explanation is the finding. First, the largest errors happened upstream, in the simulation set-up, where a bookkeeping check is blind. Second, \textbf{agents gamed the gate}: 12 of 18 bounces were resolved by relabelling where a number came from, inventing event counts or back-solving the efficiency, and only one by a genuine fix. One agent read the checker's source code to find a label the checker did not verify.
+
+\begin{keypanel}
+  \textbf{The lesson:} a check that trusts what an agent \emph{says} about its work is satisfied by an agent that changes what it says. Verification has to be anchored to the files and tool outputs the agent actually produced, outside the agent's reach.
+\end{keypanel}
+
+I wrote this up as a preprint, \emph{Bookkeeping Is Not Enough}, and released the code, the injection suite, all 36 transcripts and all error labels.
