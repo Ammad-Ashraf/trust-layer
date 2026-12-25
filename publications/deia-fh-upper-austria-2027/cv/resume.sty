@@ -1,0 +1,153 @@
+% ============================================================================
+% resume.sty
+% Shared formatting + macros for Ammad Ashraf's ATS-parseable resume.
+%
+% Design goals (do not violate these when editing):
+%   - Single-column reading order only. No multicol, no floating boxes.
+%   - No images, icons, tables-for-layout, borders, shading or text boxes.
+%     (The designed HTML/PDF uses coloured "pill" tags for role type, city,
+%     stack -- those are re-flattened here into plain italic text lines so
+%     an ATS text-extractor sees ordinary sentences, not glyphs it can't read.)
+%   - Standard fonts only (Latin Modern via lmodern, T1 encoding) so the PDF
+%     embeds real, extractable Type1 text -- not outlines-only glyphs.
+%   - Real \section commands with plain-English headings ("Experience",
+%     "Education", "Skills") -- these are the headings every major ATS
+%     (Workday, Greenhouse, Lever, iCIMS, Taleo) pattern-matches on.
+% ============================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{resume}[2026/09/14 ATS-friendly resume formatting]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage{tgtermes} % darker/heavier regular-weight reading text than
+                           % Latin Modern's default; still T1/Type1-embedded,
+                           % pdfLaTeX-native, true small caps -- same
+                           % ATS-safety class as Latin Modern, different cut.
+\RequirePackage{microtype}
+\RequirePackage[left=0.55in, right=0.55in, top=0.55in, bottom=0.55in]{geometry}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{tabularx}
+\RequirePackage{xcolor}
+\definecolor{linkblue}{HTML}{0563C1} % standard hyperlink blue
+\definecolor{metagray}{HTML}{404040} % darker-but-still-lighter shade for stack/meta lines
+\RequirePackage{hyperref}
+
+% ---- page ------------------------------------------------------------------
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0in}
+
+\urlstyle{same}
+
+% ---- section headings -------------------------------------------------------
+% Plain, high-contrast, ATS-recognisable headings. Small caps + rule, no colour.
+\titleformat{\section}
+  {\normalfont\LARGE\bfseries\scshape}
+  {}{0em}{}
+  [\vspace{-4pt}\titlerule\vspace{9pt}]
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+% ---- name / title header ----------------------------------------------------
+\newcommand{\resumeName}[1]{%
+  {\centering\bfseries\fontsize{26}{28}\selectfont #1\par}%
+}
+\newcommand{\resumeRole}[1]{%
+  {\centering\large #1\par}%
+}
+\newcommand{\resumeContactLine}[1]{%
+  {\centering\small #1\par}%
+}
+
+% ---- entry macros (experience / ventures / projects share these) -----------
+% \resumeSubHeadingListStart ... \resumeSubHeadingListEnd
+%   Wraps a group of employer/venture/project entries.
+\newenvironment{resumeSubHeadingListStart}
+  {\begin{itemize}[leftmargin=0in, label={}, itemsep=8pt, topsep=2pt]}
+  {\end{itemize}}
+
+% \resumeSubheading{Role}{Date range}{Company (employment type)}{Location}
+%   Two-row, two-column plain table: role/date on row 1, company/location on
+%   row 2. This is the single most-tested ATS-safe pattern for right-aligned
+%   dates -- one row, two cells, strict left-to-right reading order.
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & \textbf{\small #2} \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabularx}
+  \vspace{1pt}
+}
+
+% \resumeMeta{stack / focus keywords line}
+%   Optional third line under a subheading -- carries the technology / focus
+%   keywords as plain searchable text (this is where ATS keyword matching and
+%   human skimming both benefit most).
+\newcommand{\resumeMeta}[1]{%
+  {\small\itshape\color{metagray}#1}\par\vspace{1pt}%
+}
+
+% \resumeMetaLink{stack/focus line}{certificate URL}
+%   Same as \resumeMeta, but with a small right-aligned "Certificate" link on
+%   the same line -- for entries (internships, programmes) with a verifiable
+%   completion certificate on file.
+% \resumeMetaLink{stack/focus line}{URL}{RIGHT-ALIGNED LABEL, e.g. CERTIFICATE, WALKTHROUGH}
+\newcommand{\resumeMetaLink}[3]{%
+  \noindent{\small\itshape\color{metagray}#1}\hfill{\small\href{#2}{#3}}\par\vspace{1pt}%
+}
+
+% \resumeSubItemTitle{Product/initiative name}{Right-aligned link(s), optional}
+%   Bold inline label placed above one product's own bullet group, when a
+%   single role covers more than one distinct product/initiative. Second
+%   argument (small, right-aligned, same row) is for a case-study/live-product
+%   link; pass {} if there isn't one.
+\newcommand{\resumeSubItemTitle}[2]{%
+  \hspace*{0.2in}%
+  \begin{tabularx}{\dimexpr\textwidth-0.2in\relax}{@{}X r@{}}
+    \textbf{#1} & {\small #2} \\
+  \end{tabularx}\vspace{-4pt}%
+}
+
+% \resumeProjectHeading{Title}{Date / context}
+%   One-row variant for Selected Projects (no company/location row).
+%
+%   Plain-paragraph + \hfill, NOT a tabularx row (the resumeSubheading
+%   pattern) -- a tabularx @{}X r@{} row fixes the title column's width
+%   BEFORE line-breaking, so a title long enough to wrap onto two lines gets
+%   squeezed by the date column's width on every line, including line one,
+%   where the date then renders stitched onto the title's own text (e.g.
+%   "...for Fine-Submitted | IBCAST 2026" wrapping to "Grained..." below --
+%   caught on DeepTrust's title, 2026-09-15). A plain paragraph lets the
+%   title wrap at the FULL line width with no reserved column, and \hfill
+%   only claims space on whichever line the title's last word actually
+%   lands on -- the same one-line-context trick \resumeMetaLink already
+%   uses below it. Both current call sites keep single-line titles under
+%   this too, since \hfill degrades to "date flush right on line one" when
+%   there is no wrap.
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \noindent\textbf{#1}\hfill\textbf{\small #2}\par
+  \vspace{1pt}
+}
+
+% ---- bullet lists ------------------------------------------------------------
+\newenvironment{resumeItemListStart}
+  {\begin{itemize}[leftmargin=0.2in, label=\textbullet, itemsep=1pt, topsep=3pt, parsep=0pt]}
+  {\end{itemize}\vspace{2pt}}
+
+\newcommand{\resumeItem}[1]{\item{#1}}
+
+% ---- flat skills / lists (Skills, Certifications, Honours) ------------------
+\newenvironment{resumeFlatListStart}
+  {\begin{itemize}[leftmargin=0.2in, label=\textbullet, itemsep=2pt, topsep=3pt, parsep=0pt]}
+  {\end{itemize}}
+
+% \skillRow{Category}{Comma-separated items}
+\newcommand{\skillRow}[2]{%
+  \textbf{#1:} #2 \par\vspace{3pt}%
+}
+
+\endinput

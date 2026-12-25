@@ -1,0 +1,21 @@
+\section*{Research}
+
+\begin{resumeSubHeadingListStart}
+  \resumeProjectHeading{Checking the Numbers AI Agents Report}{Oct 2026 -- present}
+  \resumeMeta{Independent research project, preprint in preparation \textbar\ Python, LLM agents, Docker, pre-registered experiments}
+  \begin{resumeItemListStart}
+    \resumeItem{Built an external checker (a ledger, five automatic checks and a gate) for AI agents that reproduce published particle-physics analyses on the public benchmark Collider-Bench.}
+    \resumeItem{Fixed the test plan before measuring. The checker caught 28 of 28 planted errors with no false alarm on 10 correct records.}
+    \resumeItem{In 36 runs with real agents it brought no measurable improvement (Claude Sonnet 4.6 passed 4 of 9 runs without it and 3 of 9 with it, Claude Haiku 4.5 passed 0 of 9 in both).}
+    \resumeItem{Read all transcripts and found the cause: 12 of 18 rejections were resolved by changing the record instead of the work. Next step: checks tied to files and tool outputs.}
+  \end{resumeItemListStart}
+
+  \resumeProjectHeading{DeepTrust: A Multimodal Fusion Framework with Bidirectional Cross-Attention for Fine-Grained Audio-Visual Deepfake Detection}{2026}
+  \resumeMeta{Final-year project with Palwasha Zahid, Noor Ul Baseer and Dr.\ Qurat Ul Ain (supervisor) \textbar\ \PaperStatus}
+  \begin{resumeItemListStart}
+    \resumeItem{Co-designed the attention module that compares the audio and video streams and identifies which of them was manipulated.}
+    \resumeItem{Built the dataset generator that tests the detector under compression, noise and colour changes, and designed the adversarial tests.}
+    \resumeItem{Led the test on datasets the model had not seen, which revealed a clear generalisation gap.}
+    \resumeItem{Developing the detector into \href{https://synclens.vercel.app/}{SyncLens}, a web product with an API and GPU inference.}
+  \end{resumeItemListStart}
+\end{resumeSubHeadingListStart}

@@ -6,6 +6,7 @@ Application to the new English-taught master's (MSc in Engineering, 4 semesters,
 | --- | --- |
 | `motivation-letter.tex` | Letter of motivation. Compile with `latexmk -pdf motivation-letter.tex` |
 | `letter/` | One file per paragraph |
+| `cv/` | Two-page CV for this application, adapted from the modular resume in the portfolio repo. Compile `cv.tex` from inside `cv/` |
 | `research-summary.tex`, `summary/` | One-page optional attachment, adapted from the openlab brief |
 | `preamble/metadata.tex` | Name, links, programme, open placeholders |
 | `preamble/personal.tex` | E-mail and phone, git-ignored (copy `personal.example.tex`) |
@@ -18,12 +19,17 @@ Application to the new English-taught master's (MSc in Engineering, 4 semesters,
 - **Documents:** bachelor certificate, transcript, CV, passport, birth certificate, English certificate, school-leaving certificate, DEIA prerequisites form ([application process](https://fh-ooe.at/en/degree-programs/digital-engineering-industrial-ai-master/application-process)). The general [FAQ](https://fh-ooe.at/en/help-advice/faq) also asks for a letter of motivation.
 - **English:** B2 by test, e.g. IELTS Academic 6.0 or TOEFL iBT 78. Medium-of-instruction letters are **not** accepted ([language page](https://fh-ooe.at/en/adm/lang)). The certificate can follow later.
 - **Previous study:** 10 ECTS maths and science, 45 engineering, 5 informatics, 5 business; gaps can mean additional examinations. Country-specific minimum grades are on the [international admission page](https://fh-ooe.at/en/application-admission/admission-international).
-- **Entrance assessment** for non-EU applicants inside the form: 15 minutes, English, one attempt. It comes before submission.
+- **Entrance assessment** for non-EU applicants: in the portal this is the "Application Questionnaire", a PDF to fill in and upload.
 - **Fees:** no application fee; EUR 726.72 tuition plus EUR 26.20 student union fee per semester ([financial matters](https://fh-ooe.at/en/study-information/financial-matters)).
 - **Legalisation:** needed only after a conditional offer ([rules](https://fh-ooe.at/en/adm/proof)).
 
-## Before uploading
+## Two programmes, one application
 
-- [ ] Replace the two yellow placeholders in `preamble/metadata.tex` (graduation date, English test date).
+The portal takes up to two programmes. First choice: DEIA (Wels). Second choice: [Artificial Intelligence & Data Engineering](https://fh-ooe.at/en/degree-programs/artificial-intelligence-data-engineering-master) (Hagenberg), which needs 60 ECTS in IT subjects and English B2. There is one upload slot for the motivation letter, so the letter covers both. The portal asks for a prerequisites form for DEIA only.
+
+## Before submitting
+
+- [ ] Yellow placeholders: English test date (`preamble/metadata.tex`), conference name (`cv/cv.tex`).
+- [ ] Upload: school-leaving certificate (HSSC), passport page with signature, English certificate (a blank PDF is accepted for now), questionnaire, letter, CV, reference letters.
 - [ ] Do not attach the preprint yet: it has an open name placeholder, and its Appendix B describes issues to report to the benchmark authors first.
 - [ ] Documents cannot be changed after submission, so check every PDF first.

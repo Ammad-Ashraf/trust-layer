@@ -1,0 +1,33 @@
+% ===========================================================================
+%  CV for the FH Upper Austria application (DEIA, second choice AID).
+%  Adapted from the modular resume in the portfolio repo; same resume.sty.
+%  Compile from this folder: latexmk -pdf cv.tex
+% ===========================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage{resume}
+\usepackage{etoolbox}
+\InputIfFileExists{../preamble/personal.tex}{}{\input{../preamble/personal.example.tex}}
+
+% Open: conference name and status of the deepfake paper.
+\newcommand{\PaperStatus}{\colorbox{yellow}{Accepted: conference name and date}}
+
+% Tighter vertical spacing than the source resume.
+\renewenvironment{resumeSubHeadingListStart}
+  {\begin{itemize}[leftmargin=0in, label={}, itemsep=3pt, topsep=1pt]}{\end{itemize}}
+\titlespacing*{\section}{0pt}{8pt}{2pt}
+\AtBeginEnvironment{resumeItemListStart}{\vspace{-5pt}}
+\hypersetup{colorlinks=true, linkcolor=linkblue, urlcolor=linkblue,
+  pdftitle={Ammad Ashraf - Curriculum Vitae}, pdfauthor={Ammad Ashraf},
+  pdfsubject={Curriculum Vitae}}
+
+\begin{document}
+\input{sections/00-header}
+\input{sections/01-profile}
+\input{sections/02-education}
+\input{sections/03-research}
+\input{sections/04-experience}
+\input{sections/05-projects}
+\input{sections/06-skills}
+\input{sections/07-honours}
+\input{sections/08-languages}
+\end{document}
