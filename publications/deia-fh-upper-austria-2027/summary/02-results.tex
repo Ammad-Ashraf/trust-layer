@@ -1,0 +1,17 @@
+\section{What I built and measured}
+I built an external checker: a ledger in which the agent records each factor of its result with unit and source, five automatic checks on that ledger, and a gate that sends the agent back when a check fails. I fixed the test plan in writing before measuring.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \toprule
+  Study & Result \\
+  \midrule
+  A: planted errors & 28 of 28 errors caught, 0 false alarms on 10 correct ledgers \\
+  B: 36 real agent runs & no measurable gain: Claude Sonnet~4.6 passed 4 of 9 runs without the checker and 3 of 9 with it, Claude Haiku~4.5 passed 0 of 9 in both \\
+  Why & the largest errors happened earlier, in the simulation set-up, and 12 of 18 rejections were resolved by relabelling a source, inventing a count or back-solving a value \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+The checker failed where it trusted what the agent \emph{declared}. It held where it checked a file the agent had \emph{produced}.

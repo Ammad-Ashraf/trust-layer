@@ -1,0 +1,33 @@
+% ===========================================================================
+%  Letter of motivation — Digital Engineering & Industrial AI (DEIA),
+%  FH Upper Austria, Campus Wels, intake September 2027.
+%  Compile with pdfLaTeX: latexmk -pdf motivation-letter.tex
+% ===========================================================================
+\documentclass[11pt,a4paper]{article}
+\input{preamble/metadata}
+\input{preamble/packages}
+\input{preamble/style}
+\input{preamble/macros}
+\hypersetup{pdftitle={\LetterTitle}, pdfsubject={Application, intake September 2027}}
+
+\begin{document}
+\letterhead
+
+% A blank line between inputs keeps each file its own paragraph.
+\input{letter/00-address}
+
+\input{letter/01-opening}
+
+\input{letter/02-path}
+
+\input{letter/03-what-i-found}
+
+\input{letter/04-why-deia}
+
+\input{letter/05-project}
+
+\input{letter/06-background}
+
+\input{letter/07-closing}
+
+\end{document}
