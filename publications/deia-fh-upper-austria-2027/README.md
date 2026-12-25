@@ -6,7 +6,7 @@ Application to the new English-taught master's (MSc in Engineering, 4 semesters,
 | --- | --- |
 | `motivation-letter.tex` | Letter of motivation. Compile with `latexmk -pdf motivation-letter.tex` |
 | `letter/` | One file per paragraph. Source for the digital-twin paragraph: [Josef Ressel Center news, 15 Apr 2026](https://fh-ooe.at/news/vom-bmwet-gefoerdertes-josef-ressel-zentrum-eroeffnet-am-campus-wels-der-fh-oberoesterreich) |
-| `cv/` | Two-page CV for this application, adapted from the modular resume in the portfolio repo. Compile `cv.tex` from inside `cv/` |
+| CV | Not here: it is the one resume in the portfolio folder (`AGENT_CONTEXT/source-material/New_Resume/LaTeX_Resume`), which has its own local git history. Its PDF goes to `private/CV_Ammad_Ashraf.pdf` |
 | `research-summary.tex`, `summary/` | One-page optional attachment, adapted from the openlab brief |
 | `preamble/metadata.tex` | Name, links, programme, open placeholders |
 | `preamble/personal.tex` | E-mail and phone, git-ignored (copy `personal.example.tex`) |
@@ -29,7 +29,11 @@ The portal takes up to two programmes. First choice: DEIA (Wels). Second choice:
 
 ## Before submitting
 
-- [ ] Letter and CV approved by Ammad. No yellow placeholders are left.
-- [ ] Still to upload: school-leaving certificate (HSSC), passport page with signature, newly signed reference letters. The English slot holds a note that the certificate follows (test in March 2027).
+- [x] Letter approved by Ammad (25 Dec 2026).
+- [x] All nine required upload slots are filled, plus the SSC result card as an additional document.
+- [ ] The HSSC slot holds the board's provisional result card (front only). Replace it with the final certificate, front and back, if Ammad has it.
+- [ ] Updated CV checked by Ammad.
+- [ ] Reference letters: the September letter from the final-year project supervisor has a wrong roll number. New wording needs the supervisor's signature. Not uploaded.
+- [ ] The English slot holds a note that the certificate follows (test in March 2027).
 - [ ] Do not attach the preprint yet: it has an open name placeholder, and its Appendix B describes issues to report to the benchmark authors first.
 - [ ] Documents cannot be changed after submission, so check every PDF first.
