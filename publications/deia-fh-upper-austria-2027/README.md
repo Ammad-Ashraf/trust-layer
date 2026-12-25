@@ -7,7 +7,7 @@ Application to the new English-taught master's (MSc in Engineering, 4 semesters,
 | `motivation-letter.tex` | Letter of motivation. Compile with `latexmk -pdf motivation-letter.tex` |
 | `letter/` | One file per paragraph. Source for the digital-twin paragraph: [Josef Ressel Center news, 15 Apr 2026](https://fh-ooe.at/news/vom-bmwet-gefoerdertes-josef-ressel-zentrum-eroeffnet-am-campus-wels-der-fh-oberoesterreich) |
 | CV | Not here: it is the one resume in the portfolio folder (`AGENT_CONTEXT/source-material/New_Resume/LaTeX_Resume`), which has its own local git history. Its PDF goes to `private/CV_Ammad_Ashraf.pdf` |
-| `research-summary.tex`, `summary/` | One-page optional attachment, adapted from the openlab brief |
+| `research-summary.tex`, `summary/` | Two-page research brief (optional attachment): the trust-layer vision, particle physics first, then life sciences and industry. Only the first part is measured, and the text says so |
 | `preamble/metadata.tex` | Name, links, programme, open placeholders |
 | `preamble/personal.tex` | E-mail and phone, git-ignored (copy `personal.example.tex`) |
 | `private/` | **Git-ignored, every file type.** Transcript, certificates, passport, filled forms |
@@ -30,10 +30,11 @@ The portal takes up to two programmes. First choice: DEIA (Wels). Second choice:
 ## Before submitting
 
 - [x] Letter approved by Ammad (25 Dec 2026).
-- [x] All nine required upload slots are filled, plus the SSC result card as an additional document.
+- [x] All nine required upload slots are filled, plus four additional documents: SSC result card, reference letter of Dr. Jilani, METI internship certificate, research brief.
 - [ ] The HSSC slot holds the board's provisional result card (front only). Replace it with the final certificate, front and back, if Ammad has it.
 - [ ] Updated CV checked by Ammad.
-- [ ] Reference letters: the September letter from the final-year project supervisor has a wrong roll number. New wording needs the supervisor's signature. Not uploaded.
+- [ ] Reference letter of the final-year project supervisor: the signed September letter has a wrong roll number and an outdated line on the paper. Its text is not edited, because it is signed. Ready in `private/`: the original plus a correction note in Ammad's own name. Not uploaded, Ammad decides.
+- [ ] Research brief checked by Ammad.
 - [ ] The English slot holds a note that the certificate follows (test in March 2027).
 - [ ] Do not attach the preprint yet: it has an open name placeholder, and its Appendix B describes issues to report to the benchmark authors first.
 - [ ] Documents cannot be changed after submission, so check every PDF first.
