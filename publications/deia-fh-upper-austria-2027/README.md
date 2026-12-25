@@ -31,7 +31,9 @@ The portal takes up to two programmes. First choice: DEIA (Wels). Second choice:
 
 Ammad submitted both choices on 25 Dec 2026, and the university confirmed receipt by e-mail the same day. The portal shows "Applied" for both.
 
-Still to do: send the follow-up e-mail to the head of studies (draft in Gmail), the English certificate after the March 2027 test, and the final degree certificate after June 2027.
+Ammad also sent the follow-up e-mail to the head of studies, with the resume, motivation letter and research brief. It asks whether the application can be assessed individually despite the listed minimum GPA.
+
+Still to do: the English certificate after the March 2027 test, and the final degree certificate after June 2027.
 
 ## Checklist used before submitting
 
