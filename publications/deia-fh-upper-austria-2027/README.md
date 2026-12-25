@@ -30,10 +30,10 @@ The portal takes up to two programmes. First choice: DEIA (Wels). Second choice:
 ## Before submitting
 
 - [x] Letter approved by Ammad (25 Dec 2026).
-- [x] All nine required upload slots are filled, plus four additional documents: SSC result card, reference letter of Dr. Jilani, METI internship certificate, research brief.
+- [x] All nine required upload slots are filled, plus six additional documents: SSC result card, both signed reference letters, a note on one of them, METI internship certificate, research brief.
 - [ ] The HSSC slot holds the board's provisional result card (front only). Replace it with the final certificate, front and back, if Ammad has it.
 - [ ] Updated CV checked by Ammad.
-- [ ] Reference letter of the final-year project supervisor: the signed September letter has a wrong roll number and an outdated line on the paper. Its text is not edited, because it is signed. Ready in `private/`: the original plus a correction note in Ammad's own name. Not uploaded, Ammad decides.
+- [x] Reference letter of the final-year project supervisor: uploaded unchanged (it is signed), with a correction note in Ammad's own name for the wrong roll number and the outdated line on the paper.
 - [ ] Research brief checked by Ammad.
 - [ ] The English slot holds a note that the certificate follows (test in March 2027).
 - [ ] Do not attach the preprint yet: it has an open name placeholder, and its Appendix B describes issues to report to the benchmark authors first.
