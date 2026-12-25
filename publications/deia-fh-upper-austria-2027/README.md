@@ -5,7 +5,7 @@ Application to the new English-taught master's (MSc in Engineering, 4 semesters,
 | File | What |
 | --- | --- |
 | `motivation-letter.tex` | Letter of motivation. Compile with `latexmk -pdf motivation-letter.tex` |
-| `letter/` | One file per paragraph |
+| `letter/` | One file per paragraph. Source for the digital-twin paragraph: [Josef Ressel Center news, 15 Apr 2026](https://fh-ooe.at/news/vom-bmwet-gefoerdertes-josef-ressel-zentrum-eroeffnet-am-campus-wels-der-fh-oberoesterreich) |
 | `cv/` | Two-page CV for this application, adapted from the modular resume in the portfolio repo. Compile `cv.tex` from inside `cv/` |
 | `research-summary.tex`, `summary/` | One-page optional attachment, adapted from the openlab brief |
 | `preamble/metadata.tex` | Name, links, programme, open placeholders |
@@ -25,11 +25,11 @@ Application to the new English-taught master's (MSc in Engineering, 4 semesters,
 
 ## Two programmes, one application
 
-The portal takes up to two programmes. First choice: DEIA (Wels). Second choice: [Artificial Intelligence & Data Engineering](https://fh-ooe.at/en/degree-programs/artificial-intelligence-data-engineering-master) (Hagenberg), which needs 60 ECTS in IT subjects and English B2. There is one upload slot for the motivation letter, so the letter covers both. The portal asks for a prerequisites form for DEIA only.
+The portal takes up to two programmes. First choice: DEIA (Wels). Second choice: [Artificial Intelligence & Data Engineering](https://fh-ooe.at/en/degree-programs/artificial-intelligence-data-engineering-master) (Hagenberg), which needs 60 ECTS in IT subjects and English B2. There is one upload slot for the motivation letter, so the letter covers both. It fits one page on purpose, one idea per paragraph, facts in bold. The portal asks for a prerequisites form for DEIA only.
 
 ## Before submitting
 
-- [ ] Yellow placeholders: English test date (`preamble/metadata.tex`), conference name (`cv/cv.tex`).
-- [ ] Upload: school-leaving certificate (HSSC), passport page with signature, English certificate (a blank PDF is accepted for now), questionnaire, letter, CV, reference letters.
+- [ ] Letter and CV approved by Ammad. No yellow placeholders are left.
+- [ ] Still to upload: school-leaving certificate (HSSC), passport page with signature, newly signed reference letters. The English slot holds a note that the certificate follows (test in March 2027).
 - [ ] Do not attach the preprint yet: it has an open name placeholder, and its Appendix B describes issues to report to the benchmark authors first.
 - [ ] Documents cannot be changed after submission, so check every PDF first.
