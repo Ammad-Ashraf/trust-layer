@@ -5,7 +5,7 @@ Everything we write for readers outside this repo: the preprint and the CERN ope
 | Folder | What | Main file(s) |
 | --- | --- | --- |
 | [`preprint/`](preprint/) | *Bookkeeping Is Not Enough*: the Phase 1 paper (Study A + Study B), ~16 pages with appendices | `main.tex` |
-| [`openlab-2027/`](openlab-2027/) | Motivation letter (2 pages), research brief (2 pages), text for the form's free-text field | `motivation-letter.tex`, `research-brief.tex`, `form-message.md` |
+| [`openlab-2027/`](openlab-2027/) | Motivation letter (1 page), research brief (2 pages), text for the form's free-text field | `motivation-letter.tex`, `research-brief.tex`, `form-message.md` |
 
 ## Open in Overleaf
 

@@ -3,7 +3,7 @@
 %  Compile with pdfLaTeX. In Overleaf, set this file as the main document
 %  (Menu > Main document). Upload as PDF labelled "Motivation letter".
 %  The call asks for a motivation letter "with an indication of the preferred
-%  area of work"; the subject line and the fourth paragraph give it.
+%  area of work"; the subject line and letter/04 give it.
 % ===========================================================================
 \documentclass[11pt,a4paper]{article}
 \input{preamble/metadata}
@@ -12,23 +12,34 @@
 \input{preamble/macros}
 \hypersetup{pdftitle={\LetterTitle}, pdfsubject={Motivation letter with preferred area of work: \PreferredArea}}
 
+% True black for all text, links included (the shared style uses dark grey and blue).
+\definecolor{ink}{gray}{0}
+\definecolor{accent}{gray}{0}
+\definecolor{muted}{gray}{0}
+\color{ink}
+
+% One page: tighter margins and spacing than the shared style.
+\geometry{top=15mm,bottom=16mm,left=22mm,right=22mm,footskip=8mm}
+\setstretch{1.04}
+\setlength{\parskip}{0.55em}
+
 \begin{document}
 \letterhead
 
-% A blank line between inputs keeps each file its own paragraph.
+% One idea per paragraph, key facts in bold. A blank line keeps each file its own paragraph.
 \input{letter/00-address}
 
 \input{letter/01-opening}
 
-\input{letter/02-what-i-built}
+\input{letter/02-work}
 
 \input{letter/03-what-i-found}
 
-\input{letter/04-trust-layer}
+\input{letter/04-what-i-want-to-work-on}
 
-\input{letter/05-what-i-want-to-work-on}
+\input{letter/05-why-openlab}
 
-\input{letter/06-why-openlab}
+\input{letter/06-person}
 
 \input{letter/07-closing}
 
