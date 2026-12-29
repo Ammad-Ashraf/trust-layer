@@ -12,13 +12,15 @@
 \input{preamble/macros}
 \hypersetup{pdftitle={\LetterTitle}, pdfsubject={Motivation letter with preferred area of work: \PreferredArea}}
 
-% True black for all text, links included (the shared style uses dark grey and blue).
+% True black text (the shared style uses dark grey), blue links.
 \definecolor{ink}{gray}{0}
 \definecolor{accent}{gray}{0}
 \definecolor{muted}{gray}{0}
 \color{ink}
+\definecolor{link}{HTML}{0563C1}
+\hypersetup{linkcolor=link, urlcolor=link}
 
-% One page: tighter margins and spacing than the shared style.
+% At most one and a half pages: tighter margins and spacing than the shared style.
 \geometry{top=15mm,bottom=16mm,left=22mm,right=22mm,footskip=8mm}
 \setstretch{1.04}
 \setlength{\parskip}{0.55em}
@@ -39,8 +41,10 @@
 
 \input{letter/05-why-openlab}
 
-\input{letter/06-person}
+\input{letter/06-sharing}
 
-\input{letter/07-closing}
+\input{letter/07-person}
+
+\input{letter/08-closing}
 
 \end{document}
