@@ -27,6 +27,7 @@ Read first: [`docs/project-summary.md`](docs/project-summary.md) (the whole proj
 | `experiments/NN-name/` | One folder per experiment: README, config, `runs/`, `results/` |
 | `frontend/` | Plain-HTML explainers and (later) results pages; open in a browser, no build |
 | `scripts/` | Helper scripts (fetch papers, create a run folder) |
+| `publications/` | The preprint only. **This repo is public:** application letters, forms and personal documents go in the private repo `applications-2027` (local folder next to this one), never here |
 
 The claude.ai docs listed in `docs/INDEX.md` are Claude Docs and can be read directly with the Claude Docs connector, even when they haven't been exported.
 
