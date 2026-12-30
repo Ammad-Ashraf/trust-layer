@@ -49,10 +49,10 @@ The workshop paper must be Ammad's own writing. The current manuscript says Clau
 2. Decide 0025 and report F2 to the Collider-Bench authors; ask them about an arXiv endorsement in the same thread.
 3. Remove the quoted reference values from the public judge files (Claude, on Ammad's yes).
 4. Change `\PaperVersion` from "v0.1 (draft)" to "v1" and set the date; update appendix B to say the issues were reported.
-5. Upload the PDF to Zenodo (CC BY 4.0); put the DOI in the README and the letters.
+5. ~~Upload the PDF to Zenodo.~~ Done 30 Dec: <https://doi.org/10.5281/zenodo.25784408>, CC BY 4.0. Still to do: put the DOI in the application letters.
 6. ~~Create an OpenReview profile with the university e-mail.~~ Done 30 Dec: [~Ammad_Ashraf1](https://openreview.net/profile?id=~Ammad_Ashraf1).
 7. Submit to arXiv once endorsed: primary cs.AI, cross-list hep-ph.
 
 ## Decision (Ammad)
 
-—
+**Release: A**, Zenodo now (30 Dec 2026). Venue: still open.

@@ -1,5 +1,7 @@
 # Zenodo record for preprint v1
 
+**Published 30 Dec 2026:** <https://doi.org/10.5281/zenodo.25784408> (this version) · <https://doi.org/10.5281/zenodo.25784407> (always the latest version). For a changed PDF, use *New version* on the record.
+
 What to enter at <https://zenodo.org/uploads/new>. A published record keeps its DOI for good; the text can be edited later, but the file can only be changed by adding a new version.
 
 | Field | Value |
@@ -13,7 +15,7 @@ What to enter at <https://zenodo.org/uploads/new>. A published record keeps its 
 | Licence | Creative Commons Attribution 4.0 International |
 | Version | v1 |
 | Language | English |
-| Related work | "Is supplemented by" <https://github.com/Ammad-Ashraf/trust-layer/tree/preprint-v1> (software); "Cites" arXiv:2605.13950 (Collider-Bench) |
+| Related work | "Is supplemented by" <https://github.com/Ammad-Ashraf/trust-layer/tree/preprint-v1> (software) |
 
 **Keywords:** AI agents; large language models; AI for science; scientific verification; specification gaming; reward hacking; high-energy physics; LHC recasting; Collider-Bench; cross-section normalization; reproducibility
 

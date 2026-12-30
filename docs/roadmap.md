@@ -12,7 +12,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done · ⏸ blocked. Update t
 | M4 | Build checker v0 | 30 Nov–15 Dec | C1–C5 pass unit tests; the gate blocks a bad ledger in a real test run | ✅ 26 Nov: gate sent a real agent back (R1 ok 6) and ran in a real harness run (R2). R2 also showed the checker passing a fabricated ledger → decision 0017 |
 | M5 | Study A: error injection | 9–22 Dec | Catch rate per sub-gap and false-alarm rate, for 3 tasks | ✅ 27 Nov: 28/28 caught, 0/10 false alarms ([results](../experiments/02-study-a/results/study-a.md)), tag `study-a-v2` |
 | M6 | Study B: 18 agent runs | 16 Dec–5 Jan | 36 scored runs (Sonnet 4.6 + Haiku 4.5 arm), with and without the checker, each labelled | ✅ 28 Nov: 36 scored, labelled runs; H1 not supported ([results](../experiments/03-study-b/results/study-b.md), [summary](../experiments/03-study-b/runs/STUDY-B-DONE.md)) |
-| M7 | Note + public repo | 4–15 Jan | 2–4 page note, public repo, one results table quotable in the motivation letter | ✅ 30 Dec: repo public, [preprint v1](../publications/preprint/bookkeeping-is-not-enough.pdf) (tag `preprint-v1`) (0024 → C) |
+| M7 | Note + public repo | 4–15 Jan | 2–4 page note, public repo, one results table quotable in the motivation letter | ✅ 30 Dec: repo public, [preprint v1](../publications/preprint/bookkeeping-is-not-enough.pdf) (tag `preprint-v1`, [DOI](https://doi.org/10.5281/zenodo.25784408)) (0024 → C) |
 | — | CERN openlab deadline | **21 Jan 2027** | Application submitted | ⬜ |
 | — | Send results to Collider-Bench authors | 25 Jan 2027 | Email sent; includes every entry in [collider-bench-findings.md](outreach/collider-bench-findings.md) | ⬜ |
 

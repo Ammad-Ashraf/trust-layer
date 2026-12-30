@@ -1,10 +1,11 @@
 # trust-layer
 
 [![CI](https://github.com/Ammad-Ashraf/trust-layer/actions/workflows/ci.yml/badge.svg)](https://github.com/Ammad-Ashraf/trust-layer/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25784407.svg)](https://doi.org/10.5281/zenodo.25784407)
 
 **Can an external checker stop AI agents from reporting wrong numbers in science?** We built one for particle physics and measured it.
 
-📄 **Preprint:** [*Bookkeeping Is Not Enough: Testing an External Normalization Checker for AI Agents That Reproduce LHC Analyses*](publications/preprint/bookkeeping-is-not-enough.pdf) (PDF, not peer-reviewed; [LaTeX source](publications/preprint/))
+📄 **Preprint:** [*Bookkeeping Is Not Enough: Testing an External Normalization Checker for AI Agents That Reproduce LHC Analyses*](publications/preprint/bookkeeping-is-not-enough.pdf) (PDF, not peer-reviewed; [Zenodo record](https://doi.org/10.5281/zenodo.25784408); [LaTeX source](publications/preprint/))
 
 ## What this is
 
@@ -91,7 +92,9 @@ python scripts/export_paper_data.py
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff), or use GitHub's "Cite this repository" button.
+> Ashraf, A. (2026). *Bookkeeping Is Not Enough: Testing an External Normalization Checker for AI Agents That Reproduce LHC Analyses* (v1). Zenodo. https://doi.org/10.5281/zenodo.25784408
+
+Or use GitHub's "Cite this repository" button ([`CITATION.cff`](CITATION.cff)).
 
 ## Licence
 
