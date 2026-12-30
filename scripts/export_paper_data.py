@@ -226,17 +226,19 @@ def write_outputs(runs: list[dict[str, Any]]) -> None:
 
     with (OUT / "delta-norm.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh)
-        writer.writerow(
-            ["slot", "model", "arm", "task", "x", "delta", "empty", "passed", "group"]
-        )
-        offsets = {"TChiWZ": -0.18, "T5Wg": 0.0, "T2tt": 0.18}
+        writer.writerow(["slot", "model", "arm", "task", "x", "delta", "empty", "passed", "group"])
+        offsets = {"TChiWZ": -0.25, "T5Wg": 0.0, "T2tt": 0.25}
+        spread = (-0.075, 0.0, 0.075)  # side by side, so no repetition hides another
+        seen: Counter[tuple[str, str, str]] = Counter()
         for r in runs:
+            cell = (r["model"], r["arm"], r["task"])
             m_idx = 0 if "sonnet" in r["model"] else 2
             x = m_idx + (0 if r["arm"] == "baseline" else 1) + offsets[TASK_SHORT[r["task"]]]
-            delta = max(r["delta"], 0.01)  # floor for the log axis; S28 is 0.005
+            x += spread[seen[cell]]
+            seen[cell] += 1
             writer.writerow([
                 r["slot"], MODELS[r["model"]], r["arm"], TASK_SHORT[r["task"]],
-                f"{x:.2f}", f"{delta:.4f}", int(r["delta_norm"] is None), int(r["passed"]),
+                f"{x:.3f}", f"{r['delta']:.4f}", int(r["delta_norm"] is None), int(r["passed"]),
                 f"{r['arm']}-{TASK_SHORT[r['task']]}-{'pass' if r['passed'] else 'fail'}",
             ])  # fmt: skip
 

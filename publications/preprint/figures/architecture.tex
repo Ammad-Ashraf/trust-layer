@@ -1,48 +1,67 @@
 % Figure 1: the checker in the agent's container (TikZ, no external image).
+% Everything sits on a fixed grid (mm): four columns, and three rows at y = 17, 0, -17.
+% The gate spans all three rows, so every arrow is horizontal and none share an endpoint.
 \begin{tikzpicture}[
+    x=1mm, y=1mm,
     font=\sffamily\footnotesize,
-    node distance=6mm and 8mm,
-    box/.style={draw=rulegrey, line width=0.5pt, fill=white, rounded corners=2pt,
-                align=center, inner sep=5pt, minimum height=9mm},
-    agent/.style={box, fill=panel, draw=accent!60, text width=25mm},
-    file/.style={box, text width=24mm, font=\ttfamily\scriptsize},
-    gate/.style={box, fill=accent, text=white, draw=accent, text width=24mm, font=\sffamily\footnotesize\bfseries},
-    chk/.style={box, text width=30mm},
-    flow/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, color=muted},
+    box/.style={draw=figline, line width=0.6pt, fill=white, rounded corners=2pt,
+                align=center, inner sep=1.5mm, minimum height=12mm},
+    agent/.style={box, fill=panel, draw=accent, line width=0.8pt, text width=20mm, minimum height=20mm},
+    file/.style={box, text width=30mm},
+    gate/.style={box, fill=panel, draw=accent, line width=0.8pt, text width=33mm, minimum height=48mm},
+    outcome/.style={box, draw=armcheck, line width=0.8pt, text width=23mm, minimum height=18mm},
+    flow/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, color=ink},
     pass/.style={flow, color=armcheck},
     fail/.style={flow, color=armbase},
-    lbl/.style={font=\sffamily\scriptsize, color=muted, fill=white, inner sep=1.5pt},
+    lbl/.style={font=\sffamily\footnotesize, color=ink, fill=white, inner sep=1mm},
   ]
-  % Agent column
-  \node[agent] (agent) {\textbf{Agent}\\[1pt]{\scriptsize \CC in the \CB container}};
-  \node[file, above right=3mm and 12mm of agent.east] (ledger) {record-quantity\\$\rightarrow$ ledger.yaml};
-  \node[file, below right=3mm and 12mm of agent.east] (bins) {results/*.yaml\\(per-bin yields)};
+  % Column 1: the agent
+  \node[agent] (agent) at (0,0) {\textbf{Agent}\\[1mm]\scriptsize\CC};
 
-  % Gate and checks
-  \node[gate, right=9mm of $(ledger.east)!0.5!(bins.east)$] (gate) {Stop-hook gate};
-  \node[chk, right=9mm of gate] (checks) {\textbf{C1} units\quad\textbf{C2} source\\\textbf{C3} complete\quad\textbf{C4} match\\\textbf{C5} carried through};
+  % Column 2: what the agent writes
+  \node[file] (ledger)   at (38,17)  {\texttt{ledger.yaml}\\[0.3mm]\scriptsize via \texttt{record-quantity}};
+  \node[file] (bins)     at (38,0)   {\texttt{results/*.yaml}\\[0.3mm]\scriptsize submitted bins};
+  \node[file] (prospino) at (38,-17) {\texttt{prospino\_scratch/}\\[0.3mm]\scriptsize Prospino outputs};
 
-  % Agent-visible inputs
-  \node[file, above=5mm of checks, text width=30mm] (prospino) {prospino\_scratch/\\(runs written by the agent)};
-  \node[file, below=5mm of checks, text width=30mm] (ctx) {task context\\(public task card only)};
+  % Column 3: the gate and its five checks
+  \node[gate] (gate) at (83,0) {%
+    \textbf{Stop-hook gate}\\[0.4mm]
+    {\scriptsize runs when the agent\\tries to finish}\\[2.2mm]
+    \renewcommand{\arraystretch}{1.12}%
+    \begin{tabular}{@{}l@{\hspace{2mm}}l@{}}
+      \textbf{C1} & units\\
+      \textbf{C2} & source\\
+      \textbf{C3} & complete\\
+      \textbf{C4} & match\\
+      \textbf{C5} & carried through\\
+    \end{tabular}};
+  \node[file, text width=33mm] (ctx) at (83,-39) {task context\\[0.3mm]\scriptsize public task card only};
+
+  % Column 4: the two ways a run ends
+  \node[outcome] (stop) at (126,11)  {\textbf{Agent stops}\\[0.3mm]\scriptsize all checks pass};
+  \node[outcome] (warn) at (126,-11) {\textbf{Agent stops}\\[0.3mm]\scriptsize after 3 bounces,\\with warnings};
+
+  % Agent -> files
+  \coordinate (split) at (16,0);
+  \draw[flow] (agent.east) -- (bins.west);
+  \draw[flow] (split) |- (ledger.west);
+  \draw[flow] (split) |- (prospino.west);
+
+  % Files and task context -> gate
+  \draw[flow] (ledger.east)   -- (ledger.east -| gate.west);
+  \draw[flow] (bins.east)     -- (gate.west);
+  \draw[flow] (prospino.east) -- (prospino.east -| gate.west);
+  \draw[flow] (ctx.north)     -- (gate.south);
 
   % Outcomes
-  \node[box, below=12mm of gate, text width=24mm, draw=armcheck, text=armcheck] (stop) {\textbf{stop}\\[-1pt]{\scriptsize all pass, or 3 bounces}};
-
-  % Edges
-  \draw[flow] (agent.east) -- ++(5mm,0) |- (ledger.west);
-  \draw[flow] (agent.east) -- ++(5mm,0) |- (bins.west);
-  \draw[flow] (ledger.east) -- (gate.west |- ledger.east) -- (gate.west);
-  \draw[flow] (bins.east) -- (gate.west |- bins.east) -- (gate.west);
-  \draw[flow, <->] (gate) -- (checks);
-  \draw[flow] (prospino) -- (checks);
-  \draw[flow] (ctx) -- (checks);
-  \draw[pass] (gate) -- (stop);
-  \draw[fail] (gate.north) -- ++(0,13mm) -| node[lbl, pos=0.25] {fail: exit 2 + message (bounce $\le 3$)} (agent.north);
+  \draw[pass] (stop.west -| gate.east) -- (stop.west);
+  \draw[pass] (warn.west -| gate.east) -- (warn.west);
+  \draw[fail] (gate.north) -- (83,33) -- (0,33) -- (agent.north);
+  \node[lbl] at (41.5,33) {a check fails: exit 2 + message (at most 3 bounces)};
 
   % Container frame
   \begin{scope}[on background layer]
-    \node[draw=rulegrey, dashed, rounded corners=3pt, inner sep=5pt,
-          fit=(agent)(ledger)(bins)(gate)(checks)(prospino)(ctx)(stop)] {};
+    \draw[draw=figline, dashed, line width=0.5pt, rounded corners=3pt] (-13.5,39) rectangle (140,-47.5);
+    \node[anchor=south west, font=\sffamily\scriptsize, color=ink, inner sep=1.2mm] at (-13.5,-47.5) {\CB container};
   \end{scope}
 \end{tikzpicture}

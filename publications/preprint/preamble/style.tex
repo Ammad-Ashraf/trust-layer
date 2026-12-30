@@ -6,10 +6,11 @@
 % ---------------------------------------------------------------------------
 
 % --- Colours ---
-\definecolor{ink}{HTML}{1B1F24}        % body text, 16.4:1
-\definecolor{accent}{HTML}{1F4E79}     % headings, links, 8.9:1
-\definecolor{muted}{HTML}{4B5563}      % captions, header, footer, 7.6:1
-\definecolor{rulegrey}{HTML}{C9CED6}   % hairlines
+\definecolor{ink}{HTML}{000000}        % all text: true black, 21:1
+\definecolor{accent}{HTML}{0B3D91}     % headings, links: strong blue, 10:1
+\definecolor{muted}{HTML}{000000}      % captions, header, footer: also true black
+\definecolor{rulegrey}{HTML}{B4BAC4}   % hairlines and plot grid
+\definecolor{figline}{HTML}{3F4651}    % box outlines and axes in figures, 9.5:1
 \definecolor{panel}{HTML}{F3F5F8}      % abstract and box tint
 \definecolor{armbase}{HTML}{D55E00}    % "without checker" (Okabe–Ito vermillion)
 \definecolor{armcheck}{HTML}{0072B2}   % "with checker" (Okabe–Ito blue)
@@ -36,7 +37,7 @@
 \setlist{itemsep=0.25ex,topsep=0.6ex,parsep=0pt,leftmargin=1.4em}
 \setlist[enumerate]{label=\textsf{\small\arabic*.},leftmargin=1.6em}
 
-% --- Captions in muted ink, labels in accent sans ---
+% --- Captions in black, labels in accent sans ---
 \DeclareCaptionFont{muted}{\color{muted}}
 \captionsetup{textfont=muted,labelfont={bf,sf,color=accent}}
 \captionsetup[table]{position=top,skip=5pt}

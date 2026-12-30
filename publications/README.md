@@ -34,14 +34,16 @@ Everything we write for readers outside this repo: the preprint and the CERN ope
 
 - One type family (Libertinus Serif/Sans/Math) with matched Inconsolata for code: consistent x-heights and stroke weights.
 - `microtype` (protrusion, expansion) for even text colour; 1.07–1.09 line spacing; 28 mm margins in the paper (~80 characters per line).
-- Colours pass WCAG AA on white: ink `#1B1F24` (16:1), accent `#1F4E79` (9:1), muted `#4B5563` (7.6:1). Plot colours are Okabe–Ito (colour-blind safe), and marker shapes repeat the information for greyscale print.
+- Preprint colours: all text true black, headings and links strong blue `#0B3D91` (10:1). The other documents use ink `#1B1F24` (16:1), accent `#1F4E79` (9:1), muted `#4B5563` (7.6:1) unless their main file overrides it. Plot colours are Okabe–Ito (colour-blind safe), and marker shapes repeat the information for greyscale print.
 
 ## Before anything is sent or posted
 
 **Preprint**
-- [ ] Fill the acknowledgement placeholder (Israr's full name) in `sections/10-statements.tex`.
-- [ ] Make the repo public (or change the availability statement), after a secret scan of the run folders.
+- [x] Israr's full name in the acknowledgements (30 Dec).
+- [x] Repo is public; secret scan found nothing (30 Dec).
+- [ ] Remove the benchmark's reference values quoted in the public judge files (decision 0026).
 - [ ] Report the host-settings issues to the Collider-Bench authors first (appendix B promises this).
+- [ ] Set `\PaperVersion` to v1 and the date; steps and venues are in [decision 0026](../docs/decisions/0026-preprint-release-and-venue.md).
 - [ ] Re-search arXiv for new related work the day before posting.
 
 **openlab (deadline 21 Jan 2027, 23:59 Geneva; the form can't be saved)**

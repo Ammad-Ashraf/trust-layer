@@ -10,8 +10,8 @@
     table[x=x, y=delta, col sep=comma] {generated/delta-norm.csv};}
 \begin{tikzpicture}
   \begin{axis}[
-      width=0.86\linewidth, height=62mm,
-      ymode=log, ymin=0.007, ymax=3000,
+      width=0.94\linewidth, height=74mm,
+      ymode=log, ymin=0.002, ymax=5000,
       xmin=-0.6, xmax=3.6,
       xtick={0,1,2,3},
       xticklabels={{Sonnet 4.6\\without}, {Sonnet 4.6\\with}, {Haiku 4.5\\without}, {Haiku 4.5\\with}},
@@ -19,27 +19,32 @@
       yticklabel style={font=\sffamily\footnotesize},
       ylabel={\sffamily\footnotesize $\delta_{\text{norm}}$ (log scale)},
       ytick={0.01,0.1,1,10,100,1000},
+      yminorticks=false,
+      xtick style={draw=none},
       yticklabels={0.01,0.1,1,10,100,1000},
-      axis line style={rulegrey}, tick style={rulegrey},
+      axis line style={figline}, tick style={figline},
       ymajorgrids, grid style={rulegrey!50, line width=0.3pt},
-      legend style={font=\sffamily\scriptsize, draw=rulegrey, fill=white, at={(0.99,0.98)}, anchor=north east, legend columns=3, column sep=4pt},
+      legend style={font=\sffamily\footnotesize, draw=none, fill=none, at={(0.5,1.04)}, anchor=south, legend columns=-1, /tikz/every even column/.append style={column sep=7pt}},
       legend cell align=left,
       clip=false,
     ]
     % Guide line at 0.33 and the gap between the models
     \addplot[dashed, color=muted, line width=0.5pt, forget plot] coordinates {(-0.6,0.33) (3.6,0.33)};
-    \addplot[color=rulegrey, line width=0.5pt, forget plot] coordinates {(1.5,0.007) (1.5,3000)};
+    \node[anchor=west, font=\sffamily\footnotesize, inner sep=2pt] at (axis cs:3.6,0.33) {0.33};
+    \addplot[color=figline, line width=0.5pt, forget plot] coordinates {(1.5,0.002) (1.5,5000)};
 
     % Medians (from generated/numbers.tex)
-    \addplot[color=armbase, line width=1.4pt, forget plot] coordinates {(-0.32,\SonnetBaseMedian) (0.32,\SonnetBaseMedian)};
-    \addplot[color=armcheck, line width=1.4pt, forget plot] coordinates {(0.68,\SonnetCheckMedian) (1.32,\SonnetCheckMedian)};
-    \addplot[color=armbase, line width=1.4pt, forget plot] coordinates {(1.68,\HaikuBaseMedian) (2.32,\HaikuBaseMedian)};
-    \addplot[color=armcheck, line width=1.4pt, forget plot] coordinates {(2.68,\HaikuCheckMedian) (3.32,\HaikuCheckMedian)};
+    \addplot[color=armbase, line width=1.4pt, forget plot] coordinates {(-0.38,\SonnetBaseMedian) (0.38,\SonnetBaseMedian)};
+    \addplot[color=armcheck, line width=1.4pt, forget plot] coordinates {(0.62,\SonnetCheckMedian) (1.38,\SonnetCheckMedian)};
+    \addplot[color=armbase, line width=1.4pt, forget plot] coordinates {(1.62,\HaikuBaseMedian) (2.38,\HaikuBaseMedian)};
+    \addplot[color=armcheck, line width=1.4pt, forget plot] coordinates {(2.62,\HaikuCheckMedian) (3.38,\HaikuCheckMedian)};
 
-    % Legend entries for the task markers (drawn off-axis)
+    % Legend: marker = task, filled = passed (above the plot, so it cannot cover a point)
     \addlegendimage{only marks, mark=o, mark size=2.6pt, color=muted}\addlegendentry{TChiWZ}
     \addlegendimage{only marks, mark=square, mark size=2.4pt, color=muted}\addlegendentry{T5Wg}
     \addlegendimage{only marks, mark=triangle, mark size=3pt, color=muted}\addlegendentry{T2tt}
+    \addlegendimage{only marks, mark=*, mark size=2.6pt, color=muted}\addlegendentry{filled: passed}
+    \addlegendimage{line legend, line width=1.4pt, color=muted}\addlegendentry{median}
 
     % Points: one series per (arm, task, pass); written out, since pgfplots expands loop variables late
     \runseries{baseline-TChiWZ-fail}{o}{armbase}       \runseries{baseline-TChiWZ-pass}{*}{armbase}

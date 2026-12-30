@@ -31,3 +31,4 @@ Claude gives the options and a lean; Ammad decides and writes one line on why. S
 | [0023](0023-usage-pause-70.md) | Study B: start runs while five-hour usage is below 70% (was 40%), via `usage_loop.py` | decided |
 | [0024](0024-paper-framing.md) | What the Phase 1 note and preprint claim, and when | decided |
 | [0025](0025-early-outreach.md) | Contact the Collider-Bench authors before openlab, not after | open |
+| [0026](0026-preprint-release-and-venue.md) | How to release the preprint, and where to submit it | open |
