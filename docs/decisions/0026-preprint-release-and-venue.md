@@ -32,7 +32,7 @@ Where does the preprint go first, and which venue do we submit to?
 | **[How Agents Investigate](https://how-agents-investigate.github.io/), ICLR 2027 workshop** | 22 Jan 2027 | **Best.** Topics include evidence grounding that agents cannot game; the 4-page Blueprint track asks for negative results | Double-blind, non-archival, ICLR style; remote video or poster possible. **Must be primarily human-authored, AI help disclosed** |
 | [FM4Science](https://fm-science.github.io/), ICLR 2027 workshop (proposal) | 25 Jan abstract, 1 Feb paper | Good: scientific agents, failures, auditable tools; 2–4 page short track | Non-archival; not confirmed as accepted yet |
 | [PhysAI4Sci](https://physai4sci.github.io/), ICLR 2027 workshop (proposal) | 1 Feb 2027 | Partial: provenance and negative results, but about physical labs | AI-generated papers not allowed |
-| [TMLR](https://jmlr.org/tmlr/acceptance-criteria.html) (journal) | Rolling | **Best journal.** Judges whether claims are supported, not novelty or a positive result | Double-blind; stronger after checker v1 and a rerun |
+| [TMLR](https://jmlr.org/tmlr/acceptance-criteria.html) (journal) | Rolling | **Best journal.** Judges whether claims are supported, not novelty or a positive result | Double-blind; stronger after checker v1 and a rerun. From January 2027: [$20 per submission](https://blog.tmlr.org/2026/a-few-more-policy-updates-for-2027/), over half are rejected without review, and authors of rejected papers are named |
 | [ICML 2027](https://icml.cc/Conferences/2027/CallForPapers) | 14 Jan abstract, 22 Jan paper | Long shot: nine runs per cell is a pilot | $20 fee, possibly reduced for lower-middle-income countries; AI disclosure |
 | [Machine Learning: Science and Technology](https://publishingsupport.iopscience.iop.org/?p=3555) | Rolling | Physics and ML readers | About £1,900 unless waived |
 | [JOSS](https://joss.readthedocs.io/en/latest/submitting.html) (software paper) | Not before mid-2027 | The checker as software | Needs six months of public history |
@@ -50,7 +50,7 @@ The workshop paper must be Ammad's own writing. The current manuscript says Clau
 3. Remove the quoted reference values from the public judge files (Claude, on Ammad's yes).
 4. Change `\PaperVersion` from "v0.1 (draft)" to "v1" and set the date; update appendix B to say the issues were reported.
 5. Upload the PDF to Zenodo (CC BY 4.0); put the DOI in the README and the letters.
-6. Create an OpenReview profile now with the university e-mail: other addresses can wait [up to two weeks](https://docs.openreview.net/getting-started/creating-an-openreview-profile/signing-up-for-openreview).
+6. ~~Create an OpenReview profile with the university e-mail.~~ Done 30 Dec: [~Ammad_Ashraf1](https://openreview.net/profile?id=~Ammad_Ashraf1).
 7. Submit to arXiv once endorsed: primary cs.AI, cross-list hep-ph.
 
 ## Decision (Ammad)
