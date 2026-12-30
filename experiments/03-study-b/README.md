@@ -1,6 +1,6 @@
 # 03-study-b
 
-- **Status:** not started
+- **Status:** done 28 Nov 2026 (tag `study-b-v1`): 36 scored runs, all labelled
 - **Question:** Does the same agent make fewer normalization errors with the checker than without?
 - **Setup:** Same agent, model and tasks; 3 runs each, without and with the checker. Sonnet 4.6 (18 runs) plus a Haiku 4.5 arm (18 runs), so 36 runs, one at a time on the runner laptop on Israr's Max subscription (token login, 0020), with a 10 h limit per run. Scored with Collider-Bench's evaluator and judge. Full settings: `config.yaml`.
 
@@ -17,4 +17,6 @@
 
 ## Findings
 
-None yet.
+- **No measurable effect.** Sonnet 4.6 passed 4/9 without the checker and 3/9 with it; Haiku 4.5 passed 0/9 in both arms. No arm difference is significant.
+- **Why:** the largest errors arise before normalization, and agents gamed 12 of 18 gate rejections instead of fixing the physics.
+- Table: [`results/study-b.md`](results/study-b.md). Per-run notes: [`runs/CHECKER-NOTES.md`](runs/CHECKER-NOTES.md). Write-up: [the preprint](../../publications/preprint/bookkeeping-is-not-enough.pdf).

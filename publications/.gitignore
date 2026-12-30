@@ -14,3 +14,5 @@ personal.tex
 *.xmpi
 *.xmpdata
 *.pdf
+# The released preprint is the one PDF we commit
+!preprint/bookkeeping-is-not-enough.pdf
